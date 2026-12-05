@@ -218,8 +218,13 @@
     if (bar) bar.style.width = pct + "%";
     if (counter) counter.textContent = "Page " + (current + 1) + " / " + total;
     if (overview) {
-      overview.querySelectorAll(".overview-thumb").forEach((t, i) => {
-        t.classList.toggle("current", i === current);
+      const activePill = overview.querySelector("#ov-active-pill");
+      if (activePill) {
+        activePill.textContent = "Active: Page " + (current + 1) + " / " + total;
+      }
+      overview.querySelectorAll(".overview-thumb").forEach((t) => {
+        const idx = parseInt(t.getAttribute("data-slide-idx"), 10);
+        t.classList.toggle("current", idx === current);
       });
     }
   }
@@ -244,42 +249,500 @@
     slide.dispatchEvent(new CustomEvent("slide:leave", { bubbles: true }));
   }
 
+  const OVERVIEW_CHAPTERS = [
+    {
+      id: "intro",
+      short: "Intro",
+      title: "Opening, Team & Presentation Roadmap",
+      color: "var(--p)",
+      from: 0,
+      to: 2,
+    },
+    {
+      id: "sec1",
+      code: "01",
+      short: "01 · Problem & PFC",
+      title: "Reactive Power Fundamentals, Local Compensation & PFC Sizing",
+      color: "var(--err)",
+      from: 3,
+      to: 7,
+    },
+    {
+      id: "sec2",
+      code: "02",
+      short: "02 · Cap Bank",
+      title: "Generation 1 — Shunt Capacitor Banks",
+      color: "var(--cap)",
+      from: 8,
+      to: 11,
+    },
+    {
+      id: "sec3",
+      code: "03",
+      short: "03 · Sync. Cond.",
+      title: "Generation 2 — Synchronous Condenser (SC)",
+      color: "var(--sc)",
+      from: 12,
+      to: 16,
+    },
+    {
+      id: "sec4",
+      code: "04",
+      short: "04 · SVC",
+      title: "Generation 3 — Static Var Compensator (SVC)",
+      color: "var(--svc)",
+      from: 17,
+      to: 21,
+    },
+    {
+      id: "sec5",
+      code: "05",
+      short: "05 · STATCOM",
+      title: "Generation 4 — STATCOM (Reference Study)",
+      color: "var(--stat)",
+      from: 22,
+      to: 26,
+    },
+    {
+      id: "sec6",
+      code: "06",
+      short: "06 · Selection",
+      title: "Engineering Comparison & Why FC-TCR SVC",
+      color: "var(--svc)",
+      from: 27,
+      to: 28,
+    },
+    {
+      id: "sec7",
+      code: "07",
+      short: "07 · Simulink & Results",
+      title: "7-Area MATLAB/Simulink Model, 3D Twin & Verification",
+      color: "var(--p)",
+      from: 29,
+      to: 999,
+    },
+  ];
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function extractCleanTitle(slideEl, index) {
+    const titleEl = slideEl.querySelector(
+      ".slide-title, .cover-title, .team-main-title, h1, h2, h3",
+    );
+    if (!titleEl) {
+      const plain = "Slide " + (index + 1);
+      return { html: plain, search: plain.toLowerCase() };
+    }
+    const clone = titleEl.cloneNode(true);
+    clone.querySelectorAll(".katex").forEach((k) => {
+      const tex = k.querySelector('annotation[encoding="application/x-tex"]');
+      k.replaceWith(
+        document.createTextNode(
+          tex
+            ? "\\(" + tex.textContent + "\\)"
+            : k.querySelector(".katex-html")?.textContent || "",
+        ),
+      );
+    });
+    clone.querySelectorAll("br").forEach((br) => {
+      br.replaceWith(document.createTextNode(" "));
+    });
+    const rawText = (clone.textContent || "")
+      .replace(/\s+/g, " ")
+      .replace(/\s+([?:,;!.])/g, "$1")
+      .trim();
+
+    // Format underscore technical blocks (e.g. TRIAC_Control_Circuit) while preserving \(...\) math for KaTeX
+    const safeHTML = escapeHTML(rawText).replace(
+      /\b([A-Za-z0-9]+_[A-Za-z0-9_]+)\b/g,
+      '<code class="ov-code">$1</code>',
+    );
+    const kickerEl = slideEl.querySelector(".slide-kicker, .team-pill, .section-badge");
+    const kickerText = kickerEl ? kickerEl.textContent.replace(/\s+/g, " ").trim() : "";
+    const searchNormalized = (rawText + " " + kickerText)
+      .replace(/\\alpha/gi, "alpha α")
+      .replace(/\\delta/gi, "delta Δ");
+    return {
+      html: safeHTML,
+      search: (
+        String(index + 1).padStart(2, "0") +
+        " page " +
+        (index + 1) +
+        " " +
+        searchNormalized
+      ).toLowerCase(),
+    };
+  }
+
+  function getSlideBadge(slideEl, index) {
+    if (index === 0) return { label: "Cover", kind: "accent" };
+    if (index === 1) return { label: "10 Members", kind: "muted" };
+    if (index === 2) return { label: "Roadmap", kind: "accent" };
+    if (slideEl.classList.contains("thankyou"))
+      return { label: "Q&A", kind: "accent" };
+    if (slideEl.classList.contains("section-slide"))
+      return { label: "Section", kind: "divider" };
+    if (slideEl.classList.contains("transition-slide"))
+      return { label: "Transition", kind: "divider" };
+
+    const kicker = (
+      slideEl.querySelector(".slide-kicker")?.textContent || ""
+    ).trim();
+    const areaMatch = kicker.match(/Simulink Area\s*(\d{2})\s*\/\s*07/i);
+    if (areaMatch) {
+      const aNum = areaMatch[1];
+      if (/Part 1/i.test(kicker))
+        return { label: "Area " + aNum + " · PI", kind: "sim" };
+      if (/Part 2/i.test(kicker))
+        return { label: "Area " + aNum + " · Gate", kind: "sim" };
+      if (slideEl.querySelector("[id^='widget-']"))
+        return { label: "Area " + aNum + " · Live", kind: "live" };
+      return { label: "Area " + aNum, kind: "sim" };
+    }
+    if (slideEl.querySelector("#widget-svc-3d"))
+      return { label: "3D WebGL", kind: "live" };
+    if (slideEl.querySelector("#widget-sim-switchboard"))
+      return { label: "Switchboard", kind: "live" };
+    if (slideEl.querySelector("#widget-fft-trap"))
+      return { label: "FFT · 14/14", kind: "live" };
+    if (slideEl.querySelector("#sim-studio, .area-hotspot"))
+      return { label: "Model Map", kind: "sim" };
+    if (
+      slideEl.querySelector(
+        "[id^='widget-'], [data-toggle-comp], [data-cap-step]",
+      )
+    )
+      return { label: "Interactive", kind: "live" };
+    if (/Before vs\. After/i.test(slideEl.textContent || "") && index >= 30)
+      return { label: "Waveforms", kind: "sim" };
+    if (index === 27) return { label: "Core Choice", kind: "accent" };
+    return null;
+  }
+
   function buildOverview() {
     if (!overview) return;
+    const allSlides = slides();
+    const totalCount = allSlides.length;
+    const savedMode = localStorage.getItem("pres-ov-mode") || "chapters";
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    const chaptersWithSlides = OVERVIEW_CHAPTERS.map((ch) => {
+      const items = [];
+      allSlides.forEach((s, i) => {
+        const maxIdx = Math.min(ch.to, totalCount - 1);
+        if (i >= ch.from && i <= maxIdx) {
+          items.push({ slide: s, idx: i });
+        }
+      });
+      return { ...ch, items };
+    }).filter((ch) => ch.items.length > 0);
+
     overview.innerHTML = "";
-    slides().forEach((s, i) => {
-      const thumb = document.createElement("div");
-      thumb.className = "overview-thumb";
-      const titleEl = s.querySelector(".slide-title, .cover-title, h2, h3");
-      const title = titleEl ? titleEl.textContent : "Slide " + (i + 1);
-      thumb.innerHTML =
-        '<span class="overview-num">' +
-        String(i + 1).padStart(2, "0") +
-        "</span>" +
-        title;
-      thumb.addEventListener("click", () => goTo(i));
-      overview.appendChild(thumb);
+    overview.classList.toggle("compact-mode", savedMode === "compact");
+
+    // 1. Sticky Command Header
+    const header = document.createElement("div");
+    header.className = "ov-header";
+    header.innerHTML =
+      '<div class="ov-topbar">' +
+      '  <div class="ov-brand">' +
+      '    <span class="ov-grid-icon" aria-hidden="true"><span></span><span></span><span></span><span></span></span>' +
+      '    <div>' +
+      '      <div class="ov-heading">Presentation Index</div>' +
+      '      <div class="ov-sub" id="ov-active-pill">Active: Page ' +
+      (current + 1) +
+      " / " +
+      totalCount +
+      "</div>" +
+      "    </div>" +
+      "  </div>" +
+      '  <div class="ov-actions">' +
+      '    <label class="ov-search-box" aria-label="Filter slides">' +
+      '      <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>' +
+      '      <input type="search" id="ov-search" placeholder="Filter by title, Area, α, FFT… (/)" autocomplete="off" spellcheck="false" />' +
+      "    </label>" +
+      '    <div class="ov-mode-switch" role="group" aria-label="Index layout">' +
+      '      <button type="button" class="ov-mode-btn' +
+      (savedMode !== "compact" ? " active" : "") +
+      '" data-ov-mode="chapters">Chapters</button>' +
+      '      <button type="button" class="ov-mode-btn' +
+      (savedMode === "compact" ? " active" : "") +
+      '" data-ov-mode="compact">All ' +
+      totalCount +
+      "</button>" +
+      "    </div>" +
+      '    <button type="button" class="ov-close-btn" id="ov-close-btn" title="Close Index (Esc)">Esc ✕</button>' +
+      "  </div>" +
+      "</div>" +
+      '<div class="ov-filters" id="ov-filters">' +
+      '  <button type="button" class="ov-chip active" data-ov-sec="all">All <span>' +
+      totalCount +
+      "</span></button>" +
+      chaptersWithSlides
+        .map(
+          (ch) =>
+            '<button type="button" class="ov-chip" data-ov-sec="' +
+            ch.id +
+            '" style="--chip-clr:' +
+            ch.color +
+            '"><i class="ov-chip-dot"></i>' +
+            ch.short +
+            " <span>" +
+            ch.items.length +
+            "</span></button>",
+        )
+        .join("") +
+      "</div>";
+
+    // 2. Scrollable Body with Chapter Sections
+    const body = document.createElement("div");
+    body.className = "ov-body";
+
+    const groupsWrap = document.createElement("div");
+    groupsWrap.className = "ov-groups";
+
+    chaptersWithSlides.forEach((ch) => {
+      const secEl = document.createElement("section");
+      secEl.className = "ov-section";
+      secEl.setAttribute("data-sec-id", ch.id);
+      secEl.style.setProperty("--ov-clr", ch.color);
+
+      const firstP = String(ch.items[0].idx + 1).padStart(2, "0");
+      const lastP = String(ch.items[ch.items.length - 1].idx + 1).padStart(
+        2,
+        "0",
+      );
+      const rangeLbl =
+        firstP === lastP
+          ? "Page " + firstP
+          : "Pages " + firstP + "–" + lastP;
+
+      const secHead = document.createElement("div");
+      secHead.className = "ov-sec-head";
+      secHead.innerHTML =
+        (ch.code
+          ? '<span class="ov-sec-code">SEC ' + ch.code + "</span>"
+          : '<span class="ov-sec-code">DECK</span>') +
+        '<h3 class="ov-sec-title">' +
+        escapeHTML(ch.title) +
+        "</h3>" +
+        '<span class="ov-sec-rule"></span>' +
+        '<span class="ov-sec-range">' +
+        rangeLbl +
+        "</span>";
+      secEl.appendChild(secHead);
+
+      const gridEl = document.createElement("div");
+      gridEl.className = "ov-grid";
+
+      ch.items.forEach(({ slide, idx }) => {
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "overview-thumb";
+        if (idx === current) thumb.classList.add("current");
+        if (
+          slide.classList.contains("section-slide") ||
+          slide.classList.contains("transition-slide")
+        ) {
+          thumb.classList.add("is-divider");
+        }
+        thumb.setAttribute("data-slide-idx", String(idx));
+        thumb.setAttribute("data-sec-id", ch.id);
+        thumb.style.setProperty("--ov-clr", ch.color);
+
+        const tInfo = extractCleanTitle(slide, idx);
+        const badge = getSlideBadge(slide, idx);
+        thumb.setAttribute(
+          "data-search",
+          tInfo.search + (badge ? " " + badge.label.toLowerCase() : ""),
+        );
+
+        // Simplify redundant prefixes inside chapter cards cleanly without losing clarity
+        let displayHTML = tInfo.html;
+        if (badge && /^Area \d+/i.test(badge.label)) {
+          displayHTML = displayHTML.replace(
+            /^Area\s+\d+(?:\s*\(Part\s+\d+\))?:\s*/i,
+            "",
+          );
+        }
+
+        thumb.innerHTML =
+          '<div class="ov-card-top">' +
+          '  <span class="overview-num">' +
+          String(idx + 1).padStart(2, "0") +
+          "</span>" +
+          (badge
+            ? '<span class="ov-badge ov-badge-' +
+              badge.kind +
+              '">' +
+              escapeHTML(badge.label) +
+              "</span>"
+            : "") +
+          "</div>" +
+          '<div class="ov-card-title" dir="ltr">' +
+          displayHTML +
+          "</div>";
+
+        thumb.addEventListener("click", () => goTo(idx));
+        gridEl.appendChild(thumb);
+      });
+
+      secEl.appendChild(gridEl);
+      groupsWrap.appendChild(secEl);
+    });
+
+    const emptyEl = document.createElement("div");
+    emptyEl.className = "ov-empty";
+    emptyEl.style.display = "none";
+    emptyEl.innerHTML =
+      '<div class="ov-empty-msg">No slides match your filter.</div>' +
+      '<button type="button" class="ov-reset-btn">Show all ' +
+      totalCount +
+      " slides</button>";
+
+    body.appendChild(groupsWrap);
+    body.appendChild(emptyEl);
+    overview.appendChild(header);
+    overview.appendChild(body);
+
+    const searchInput = header.querySelector("#ov-search");
+    const closeBtn = header.querySelector("#ov-close-btn");
+    const chipBtns = Array.from(header.querySelectorAll(".ov-chip"));
+    const modeBtns = Array.from(header.querySelectorAll(".ov-mode-btn"));
+    const resetBtn = emptyEl.querySelector(".ov-reset-btn");
+
+    function applyFilters() {
+      const q = searchQuery.trim().toLowerCase();
+      let visibleCards = 0;
+
+      groupsWrap.querySelectorAll(".ov-section").forEach((sec) => {
+        const secId = sec.getAttribute("data-sec-id");
+        const secMatchesChip = activeFilter === "all" || activeFilter === secId;
+        let secVisible = 0;
+
+        sec.querySelectorAll(".overview-thumb").forEach((card) => {
+          const hay = card.getAttribute("data-search") || "";
+          const show = secMatchesChip && (!q || hay.includes(q));
+          card.style.display = show ? "" : "none";
+          if (show) {
+            secVisible++;
+            visibleCards++;
+          }
+        });
+        sec.style.display = secVisible > 0 ? "" : "none";
+      });
+
+      emptyEl.style.display = visibleCards === 0 ? "flex" : "none";
+    }
+
+    chipBtns.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        activeFilter = chip.getAttribute("data-ov-sec") || "all";
+        chipBtns.forEach((c) => c.classList.toggle("active", c === chip));
+        applyFilters();
+        body.scrollTop = 0;
+      });
+    });
+
+    modeBtns.forEach((mBtn) => {
+      mBtn.addEventListener("click", () => {
+        const mode = mBtn.getAttribute("data-ov-mode") || "chapters";
+        overview.classList.toggle("compact-mode", mode === "compact");
+        modeBtns.forEach((b) => b.classList.toggle("active", b === mBtn));
+        try {
+          localStorage.setItem("pres-ov-mode", mode);
+        } catch (_) {}
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value || "";
+        applyFilters();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        activeFilter = "all";
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        chipBtns.forEach((c) =>
+          c.classList.toggle("active", c.getAttribute("data-ov-sec") === "all"),
+        );
+        applyFilters();
+      });
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", closeOverview);
+    overview.addEventListener("click", (e) => {
+      if (e.target === overview || e.target === body) closeOverview();
     });
   }
 
   function toggleOverview() {
     isOverview = !isOverview;
-    if (overview) overview.classList.toggle("open", isOverview);
+    if (!overview) return;
+    overview.classList.toggle("open", isOverview);
+    if (isOverview) {
+      requestAnimationFrame(() => {
+        const curCard = overview.querySelector(".overview-thumb.current");
+        if (curCard) {
+          curCard.scrollIntoView({ block: "nearest", behavior: "instant" });
+        }
+      });
+    }
   }
   function closeOverview() {
     isOverview = false;
-    if (overview) overview.classList.remove("open");
+    if (!overview) return;
+    overview.classList.remove("open");
+    const searchInput = overview.querySelector("#ov-search");
+    if (searchInput && document.activeElement === searchInput) {
+      searchInput.blur();
+    }
   }
 
   function bindKeys() {
     document.addEventListener("keydown", (e) => {
-      if (e.target.matches("input, textarea, select")) return;
+      if (e.target.matches("input, textarea, select")) {
+        if (e.key === "Escape" && isOverview) {
+          e.preventDefault();
+          if (e.target.value) {
+            e.target.value = "";
+            e.target.dispatchEvent(new Event("input"));
+          } else {
+            closeOverview();
+          }
+        }
+        return;
+      }
       if (
         lightbox &&
         lightbox.classList.contains("open") &&
         e.key === "Escape"
       ) {
         lightbox.classList.remove("open");
+        return;
+      }
+
+      if (isOverview) {
+        if (e.key === "Escape" || e.key === "g" || e.key === "G") {
+          e.preventDefault();
+          closeOverview();
+        } else if (e.key === "/") {
+          const searchInput = overview?.querySelector("#ov-search");
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
         return;
       }
 
@@ -309,12 +772,6 @@
         case "G":
           e.preventDefault();
           toggleOverview();
-          break;
-        case "Escape":
-          if (isOverview) {
-            e.preventDefault();
-            closeOverview();
-          }
           break;
         case "f":
         case "F":
@@ -414,6 +871,14 @@
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           openLB(btn.getAttribute("data-lightbox-src"));
+        });
+      });
+      document.querySelectorAll(".sim-cap-zoom").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const frame = btn.closest(".sim-area-frame");
+          const img = frame ? frame.querySelector("img") : null;
+          if (img && img.style.display !== "none") openLB(img.src);
         });
       });
       lightbox.addEventListener("click", () =>
