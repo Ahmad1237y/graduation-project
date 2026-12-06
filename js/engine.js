@@ -1127,7 +1127,9 @@
       let pal = getPalette();
 
       function getSafeZone() {
-        const content = slide ? slide.querySelector(".cover-content") : null;
+        const content = slide
+          ? slide.querySelector(".cover-content, .slide-inner")
+          : null;
         if (content && content.children.length) {
           let minL = Infinity,
             maxR = -Infinity,

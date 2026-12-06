@@ -1399,6 +1399,10 @@ code, .mono {
 .section-slide, .transition-slide, .thankyou {
   text-align: center;
 }
+.section-slide .slide-inner {
+  position: relative;
+  z-index: 1;
+}
 .section-slide .slide-inner,
 .transition-slide .slide-inner,
 .thankyou .slide-inner {
@@ -1438,6 +1442,7 @@ code, .mono {
 .presenters.sec-sc   { --card-clr: var(--sc);   --sec-bg: rgba(251, 146, 60, 0.13);  --sec-glow: rgba(251, 146, 60, 0.28);  }
 .presenters.sec-svc  { --card-clr: var(--svc);  --sec-bg: rgba(250, 204, 21, 0.14);  --sec-glow: rgba(250, 204, 21, 0.30);  }
 .presenters.sec-stat { --card-clr: var(--stat); --sec-bg: rgba(192, 132, 252, 0.14); --sec-glow: rgba(192, 132, 252, 0.30); }
+.presenters.sec-sim  { --card-clr: var(--p);    --sec-bg: rgba(var(--p-rgb), 0.12);  --sec-glow: rgba(var(--p-rgb), 0.28);  }
 
 [data-mode="light"] .presenters.sec-cap  { --card-clr: #0284C7; --sec-bg: rgba(2, 132, 199, 0.10);  --sec-glow: rgba(2, 132, 199, 0.20);  }
 [data-mode="light"] .presenters.sec-sc   { --card-clr: #EA580C; --sec-bg: rgba(234, 88, 12, 0.10);  --sec-glow: rgba(234, 88, 12, 0.20);  }

@@ -1728,6 +1728,9 @@
       <!-- SLIDE 08 — Section 02: Shunt Capacitors                      -->
       <!-- ============================================================ -->
       <section class="slide section-slide" id="slide-8">
+        <div class="cover-grid-wrap" aria-hidden="true">
+          <canvas class="cover-grid-canvas"></canvas>
+        </div>
         <div class="slide-inner">
           <span class="section-badge text-cap">Technology 01 of 04</span>
           <h2
@@ -2510,6 +2513,9 @@
       <!-- SLIDE 13 — Section 03: Synchronous Condenser                 -->
       <!-- ============================================================ -->
       <section class="slide section-slide" id="slide-12">
+        <div class="cover-grid-wrap" aria-hidden="true">
+          <canvas class="cover-grid-canvas"></canvas>
+        </div>
         <div class="slide-inner">
           <span class="section-badge text-sc">Technology 02 of 04</span>
           <h2
@@ -3347,6 +3353,9 @@
       <!-- SLIDE 18 — Section 04: SVC                                   -->
       <!-- ============================================================ -->
       <section class="slide section-slide" id="slide-17">
+        <div class="cover-grid-wrap" aria-hidden="true">
+          <canvas class="cover-grid-canvas"></canvas>
+        </div>
         <div class="slide-inner">
           <span class="section-badge text-svc">Technology 03 of 04</span>
           <h2
@@ -4361,6 +4370,9 @@
       <!-- SLIDE 24 — Section 05: STATCOM                               -->
       <!-- ============================================================ -->
       <section class="slide section-slide" id="slide-22">
+        <div class="cover-grid-wrap" aria-hidden="true">
+          <canvas class="cover-grid-canvas"></canvas>
+        </div>
         <div class="slide-inner">
           <span class="section-badge text-stat">Technology 04 of 04</span>
           <h2
@@ -5312,10 +5324,9 @@
               </div>
               <div class="why-svc-title">Zero Over-Compensation Hazard</div>
               <div class="why-svc-desc">
-                Pairs a Fixed Delta Capacitor Bank (\(-16.74\text{ kVAR}\)) with
-                a matched Delta TCR (\(+16.74\text{ kVAR}\)) to absorb surplus
-                VARs during light loads and lock exact unity \(\text{PF} =
-                1.0000\).
+                Pairs a Fixed Delta Capacitor Bank with a matched Delta TCR to
+                continuously absorb surplus capacitive VARs during light loads —
+                preventing leading power factor and overvoltage hazards.
               </div>
             </div>
 
@@ -5363,50 +5374,40 @@
       <!-- PAGE 31 (slide-30) — Section 08 Divider: MATLAB & 3D Twin    -->
       <!-- ============================================================ -->
       <section class="slide section-slide" id="slide-29">
+        <div class="cover-grid-wrap" aria-hidden="true">
+          <canvas class="cover-grid-canvas"></canvas>
+        </div>
         <div class="slide-inner">
           <span class="section-badge" style="color: var(--p)"
-            >Section 07 · Chapter 3 — MATLAB/Simulink Implementation &amp; 3D
-            Digital Twin</span
+            >Section 07 · Simulation &amp; Verification</span
           >
           <h2
             class="slide-title"
-            style="font-size: clamp(2.5rem, 4.6vw, 3.85rem); color: var(--p)"
+            style="font-size: clamp(2.8rem, 5vw, 4.2rem); color: var(--p)"
           >
-            MATLAB/Simulink Architecture &amp; Verification
+            MATLAB Simulation
           </h2>
-          <p class="slide-subtitle">
-            Block-by-Block Anatomical Dissection of the 7-Area Simscape Model
-            (<code class="mono" style="color: var(--s)">pf_correction.slx</code
-            >), Live 3D WebGL Substation &amp; 5-Case Closed-Loop Proof
-          </p>
-          <div class="sim-kpi-row stagger">
-            <div class="sim-kpi-card" style="--card-clr: var(--cap)">
-              <span class="sim-kpi-val">Stage I · Areas 1–2</span>
-              <span class="sim-kpi-lbl"
-                >11 kV/400 V Grid &amp; 14.7 kVA Plant Load</span
-              >
+          <div class="presented-by-label">Presented By</div>
+          <div class="presenters sec-sim stagger">
+            <div class="presenter-chip">
+              <div class="presenter-avatar">
+                <img
+                  src="assets/team/ahmed-abdelmoaty.jpg"
+                  alt="Ahmed Mohamed Abdel-Moaty"
+                />
+              </div>
+              <span class="speaker-name">Ahmed Mohamed Abdel-Moaty</span>
+              <span class="speaker-id">ID: 20220967</span>
             </div>
-            <div class="sim-kpi-card" style="--card-clr: var(--err)">
-              <span class="sim-kpi-val">Stage II · Areas 3–4</span>
-              <span class="sim-kpi-lbl">±16.74 kVAR Delta FC + 6-SCR TCR</span>
-            </div>
-            <div class="sim-kpi-card" style="--card-clr: var(--ok)">
-              <span class="sim-kpi-val">Stage III · Areas 5–6</span>
-              <span class="sim-kpi-lbl"
-                >20 ms LPF, Clamping PI &amp; PLL-Free Gate Logic</span
-              >
-            </div>
-            <div class="sim-kpi-card" style="--card-clr: var(--p)">
-              <span class="sim-kpi-val">Stage IV · Area 7</span>
-              <span class="sim-kpi-lbl"
-                >Dual Scopes (80 ms / 1.2 s) &amp; Phase-A (×10)</span
-              >
-            </div>
-            <div class="sim-kpi-card" style="--card-clr: var(--svc)">
-              <span class="sim-kpi-val">PF = 1.0000</span>
-              <span class="sim-kpi-lbl"
-                >3D Twin · 5 Live Cases · −80.18% Losses</span
-              >
+            <div class="presenter-chip">
+              <div class="presenter-avatar">
+                <img
+                  src="assets/team/hassan-ahmed.jpg"
+                  alt="Hassan Ahmed Hassan"
+                />
+              </div>
+              <span class="speaker-name">Hassan Ahmed Hassan</span>
+              <span class="speaker-id">ID: 20220870</span>
             </div>
           </div>
         </div>

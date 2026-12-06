@@ -94,9 +94,10 @@
   /** Procedural Concrete Substation Pad Texture with Exact CAD-Aligned Equipment Bay Markings */
   function buildPadTexture(THREE, isLight) {
     const c = document.createElement("canvas");
-    c.width = 1024;
-    c.height = 640;
+    c.width = 2048;
+    c.height = 1280;
     const g = c.getContext("2d");
+    g.scale(2, 2);
 
     // Concrete base
     g.fillStyle = isLight ? "#E2E8F0" : "#182032";
@@ -161,23 +162,52 @@
       },
       { x: 793, y: 403, w: 124, h: 104, col: "#10B981", lbl: "PI SCADA" },
     ];
+    function fillRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
     bays.forEach((b) => {
-      g.fillStyle = isLight ? "rgba(255,255,255,0.48)" : "rgba(15,23,42,0.48)";
+      g.fillStyle = isLight ? "rgba(255,255,255,0.52)" : "rgba(15,23,42,0.48)";
       g.fillRect(b.x, b.y, b.w, b.h);
       g.strokeStyle = b.col;
-      g.globalAlpha = 0.55;
-      g.lineWidth = 3;
+      g.globalAlpha = isLight ? 0.78 : 0.65;
+      g.lineWidth = 3.2;
       g.strokeRect(b.x, b.y, b.w, b.h);
-      g.globalAlpha = 0.78;
-      g.fillStyle = isLight ? "#334155" : "#94A3B8";
-      g.font = "800 15px 'JetBrains Mono', monospace";
-      g.textAlign = "center";
-      g.fillText(b.lbl, b.x + b.w / 2, b.y + b.h + 21);
       g.globalAlpha = 1;
+
+      // High-contrast industrial nameplate pill (razor-sharp in both light & dark modes)
+      g.font = "800 15px 'JetBrains Mono', monospace";
+      const tw = g.measureText(b.lbl).width;
+      const pw = tw + 24;
+      const ph = 26;
+      const px = b.x + b.w / 2 - pw / 2;
+      const py = b.y + b.h + 8;
+
+      fillRoundRect(g, px, py, pw, ph, 6);
+      g.fillStyle = isLight ? "#0F172A" : "rgba(15, 23, 42, 0.94)";
+      g.fill();
+      g.lineWidth = 2.2;
+      g.strokeStyle = b.col;
+      g.stroke();
+
+      g.fillStyle = "#FFFFFF";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(b.lbl, b.x + b.w / 2, py + ph / 2 + 0.5);
     });
 
     const tex = new THREE.CanvasTexture(c);
-    tex.anisotropy = 4;
+    tex.anisotropy = 8;
     if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
