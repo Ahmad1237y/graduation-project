@@ -755,7 +755,7 @@
     kpiStrip.style.gridTemplateColumns = "repeat(2, 1fr)";
     kpiStrip.innerHTML =
       '<div class="cap-kpi-pill">' +
-      '<span class="cap-kpi-label">Conduction Angle (σ = 2(π − α))</span>' +
+      '<span class="cap-kpi-label">Conduction Angle (<span class="math-var"><i>σ</i> = 2(<i>π</i> − <i>α</i>)</span>)</span>' +
       '<span class="cap-kpi-val" id="tcr-kpi-sigma">120°</span>' +
       "</div>" +
       '<div class="cap-kpi-pill">' +
@@ -2719,7 +2719,7 @@
     const kpiStrip = document.createElement("div");
     kpiStrip.className = "cap-kpi-strip";
     kpiStrip.innerHTML =
-      '<div class="cap-kpi-pill"><span class="cap-kpi-label">Factor <i>k</i>(α) &amp; σ</span><span class="cap-kpi-val" id="fc-kpi-k">0.205 · 99.8°</span></div>' +
+      '<div class="cap-kpi-pill"><span class="cap-kpi-label">Factor <span class="math-var"><i>k</i>(<i>α</i>) &amp; <i>σ</i></span></span><span class="cap-kpi-val" id="fc-kpi-k">0.205 · 99.8°</span></div>' +
       '<div class="cap-kpi-pill"><span class="cap-kpi-label">TCR Absorbs (+<i>Q</i><sub>TCR</sub>)</span><span class="cap-kpi-val" id="fc-kpi-tcr">+3.43 kVAR</span></div>' +
       '<div class="cap-kpi-pill"><span class="cap-kpi-label">Net SVC Injects (<i>Q</i><sub>SVC</sub>)</span><span class="cap-kpi-val" id="fc-kpi-net">−13.31 kVAR</span></div>';
     root.appendChild(kpiStrip);
@@ -2957,7 +2957,7 @@
       '<button class="w-pill active" data-lpf-on="1">LPF Active (τ = 20 ms)</button>' +
       '<button class="w-pill" data-lpf-on="0">Bypass LPF (Raw Ripple!)</button>' +
       "</div>" +
-      '<span class="mono" id="lpf-rej-badge" style="font-size:0.78rem;font-weight:800;color:var(--ok);">Rejection @ 300 Hz: 97.35% · f_c = 7.96 Hz</span>';
+      '<span class="mono" id="lpf-rej-badge" style="font-size:0.78rem;font-weight:800;color:var(--ok);">Rejection @ 300 Hz: 97.35% · <i>f</i><sub>c</sub> = 7.96 Hz</span>';
     root.appendChild(topBar);
 
     const canvas = document.createElement("canvas");
@@ -2995,10 +2995,10 @@
       const rejPct = (1 - gain300) * 100;
 
       if (rejBadge) {
-        rejBadge.textContent = lpfEnabled
+        rejBadge.innerHTML = lpfEnabled
           ? "300 Hz Rejection: " +
             rejPct.toFixed(2) +
-            "% · f_c = " +
+            "% · <i>f</i><sub>c</sub> = " +
             fc.toFixed(2) +
             " Hz"
           : "LPF BYPASSED — ±1,150 VAR Jitter Enters PI!";
@@ -3091,13 +3091,13 @@
       setFont(ctx, 9.2, "800");
       ctx.textAlign = "left";
       ctx.fillStyle = "#FB7185";
-      ctx.fillText("— Q_raw (300 Hz, ±1150 VAR)", ml + 6 * d, mt + 11 * d);
+      ctx.fillText("— Raw Q (300 Hz, ±1150 VAR)", ml + 6 * d, mt + 11 * d);
       ctx.textAlign = "right";
       ctx.fillStyle = lpfEnabled ? "#34D399" : "#FBBF24";
       ctx.fillText(
         lpfEnabled
-          ? "— Q_grid_meas (Filtered ≈ −4.3 VAR)"
-          : "— Q_grid_meas (UNFILTERED!)",
+          ? "— Filtered Grid Q (≈ −4.3 VAR)"
+          : "— Grid Q (UNFILTERED!)",
         ml + gw - 6 * d,
         mt + 11 * d,
       );
@@ -3190,7 +3190,7 @@
         cls: "",
         thd: 16.28,
         verdict:
-          "<strong>Case 1 (Full SVC Auto PI — RL + Motor):</strong> PI locks <strong>α = 130.09°</strong> (theory 130.10°), absorbing +3.43 kVAR surplus so <strong>Q_grid = −4.30 VAR ≈ 0</strong> and <strong>PF = 1.0000 Unity</strong>.",
+          "<strong>Case 1 (Full SVC Auto PI — RL + Motor):</strong> PI locks <strong>α = 130.09°</strong> (theory 130.10°), absorbing +3.43 kVAR surplus so <strong><i>Q</i><sub>grid</sub> = −4.30 VAR ≈ 0</strong> and <strong>PF = 1.0000 Unity</strong>.",
       },
       case2: {
         label: "Case 2 · Full SVC (PI) — RL Only",
@@ -3286,7 +3286,7 @@
         cls: "warn",
         thd: 2.34,
         verdict:
-          "<strong>Case 5 (Full Cancel Proof at α = 90° — RL Only):</strong> TCR conducts full 180° (+16.74 kVAR), canceling 100% of −16.74 kVAR Cap bank (Q_SVC = 0). Grid sees exact Base RL load (+4.96 kVAR, PF = 0.6694) matching Case 3B!",
+          "<strong>Case 5 (Full Cancel Proof at α = 90° — RL Only):</strong> TCR conducts full 180° (+16.74 kVAR), canceling 100% of −16.74 kVAR Cap bank (<i>Q</i><sub>SVC</sub> = 0). Grid sees exact Base RL load (+4.96 kVAR, PF = 0.6694) matching Case 3B!",
       },
     };
 
@@ -3324,21 +3324,21 @@
       '        <div class="sb-sw-hint">Base RL (+5.0 kVAR) Always ON</div>' +
       "      </div>" +
       '      <div class="sb-switch-card">' +
-      '        <div class="sb-sw-head"><span class="sb-sw-name">Cap_ON_OFF_Switch</span><span class="sb-sw-area">Area 3</span></div>' +
+      '        <div class="sb-sw-head"><span class="sb-sw-name">Capacitor Switch</span><span class="sb-sw-area">Area 3</span></div>' +
       '        <div class="sb-rocker">' +
       '          <button class="sb-tog on-green" id="sw-cap-on"><i class="sb-led"></i>1 · Cap ON</button>' +
       '          <button class="sb-tog" id="sw-cap-off"><i class="sb-led"></i>0 · Cap OFF</button>' +
       "        </div>" +
       "      </div>" +
       '      <div class="sb-switch-card">' +
-      '        <div class="sb-sw-head"><span class="sb-sw-name">Manual_Auto_Switch</span><span class="sb-sw-area">Area 6</span></div>' +
+      '        <div class="sb-sw-head"><span class="sb-sw-name">Control Mode Switch</span><span class="sb-sw-area">Area 6</span></div>' +
       '        <div class="sb-rocker">' +
       '          <button class="sb-tog on-amber" id="sw-mode-auto"><i class="sb-led"></i>0 · Auto PI</button>' +
       '          <button class="sb-tog" id="sw-mode-man"><i class="sb-led"></i>1 · Manual α</button>' +
       "        </div>" +
       "      </div>" +
       '      <div class="sb-switch-card" id="sb-alpha-box">' +
-      '        <div class="sb-sw-head"><span class="sb-sw-name">Alpha_Manual_deg</span><span class="mono sb-alpha-read" id="sb-alpha-lbl">130.09° (PI)</span></div>' +
+      '        <div class="sb-sw-head"><span class="sb-sw-name">Firing Angle α</span><span class="mono sb-alpha-read" id="sb-alpha-lbl">130.09° (PI)</span></div>' +
       '        <input type="range" class="sb-alpha-slider" id="sb-alpha-rng" min="90" max="180" step="0.5" value="130">' +
       '        <div class="sb-alpha-ticks">' +
       '          <button type="button" class="sb-tick" data-snap="90">90°</button>' +
@@ -3365,8 +3365,8 @@
       '      <div class="sb-meter-grid">' +
       '        <div class="sb-mcell"><span class="sb-mlbl">Active <i>P</i><sub>grid</sub></span><strong class="sb-mval" id="lcd-p">6,252.2 W</strong></div>' +
       '        <div class="sb-mcell"><span class="sb-mlbl">Reactive <i>Q</i><sub>grid</sub></span><strong class="sb-mval" id="lcd-q">−4.3 VAR</strong></div>' +
-      '        <div class="sb-mcell"><span class="sb-mlbl">Firing Angle <i>α</i></span><strong class="sb-mval accent-amber" id="lcd-alpha">130.09°</strong></div>' +
-      '        <div class="sb-mcell"><span class="sb-mlbl">Grid Line THD</span><strong class="sb-mval accent-cyan" id="lcd-thd">16.28%</strong></div>' +
+      '        <div class="sb-mcell"><span class="sb-mlbl">Firing Angle <i>α</i></span><strong class="sb-mval" id="lcd-alpha">130.09°</strong></div>' +
+      '        <div class="sb-mcell"><span class="sb-mlbl">Grid Line THD</span><strong class="sb-mval" id="lcd-thd">16.28%</strong></div>' +
       "      </div>" +
       '      <div class="sb-qbal-card">' +
       '        <div class="sb-qbal-head"><span>Q-BALANCE (kVAR)</span><span id="sb-qbal-net">Net: −4.3 VAR</span></div>' +
@@ -3375,21 +3375,27 @@
       '        <div class="sb-qbal-row"><span>Δ TCR</span><div class="sb-qbar-track"><i class="sb-qbar-fill tcr" id="qbar-tcr" style="width:20%;"></i></div><strong id="qval-tcr">+3.43</strong></div>' +
       "      </div>" +
       "    </div>" +
-      '    <div class="sb-panel sb-panel-scope" style="--card-clr:var(--cap);padding:10px 12px;">' +
+      '    <div class="sb-panel sb-panel-scope">' +
       '      <div class="sb-scope-bezel-head">' +
       '        <div class="sb-scope-tags">' +
-      '          <span class="sb-live-dot" id="sb-live-badge"><i></i>LIVE 50 Hz</span>' +
-      '          <span class="sb-ch-pill" style="--ch-c:#38BDF8;">Ch1: <i>V</i><sub>a</sub></span>' +
-      '          <span class="sb-ch-pill" id="sb-ch-ia" style="--ch-c:#34D399;">10·<i>I</i><sub>a</sub></span>' +
-      '          <span class="sb-ch-pill" style="--ch-c:#0EA5E9;">Ch2: <i>I</i><sub>Cap</sub></span>' +
-      '          <span class="sb-ch-pill" style="--ch-c:#FBBF24;"><i>I</i><sub>TCR</sub></span>' +
+      '          <span class="sb-live-dot" id="sb-live-badge"><span class="sb-live-pulse"></span>LIVE 50 Hz</span>' +
+      '          <span class="sb-ch-group">' +
+      '            <span class="sb-ch-tag">CH1</span>' +
+      '            <span class="sb-ch-legend"><span class="sb-ch-bar" style="background:#38BDF8;"></span><span class="sb-ch-lbl"><em>V</em><sub>a</sub></span></span>' +
+      '            <span class="sb-ch-legend" id="sb-ch-ia"><span class="sb-ch-bar" style="background:#34D399;"></span><span class="sb-ch-lbl">10·<em>I</em><sub>a</sub></span></span>' +
+      "          </span>" +
+      '          <span class="sb-ch-group">' +
+      '            <span class="sb-ch-tag">CH2</span>' +
+      '            <span class="sb-ch-legend"><span class="sb-ch-bar" style="background:#0EA5E9;"></span><span class="sb-ch-lbl"><em>I</em><sub>Cap</sub></span></span>' +
+      '            <span class="sb-ch-legend"><span class="sb-ch-bar" style="background:#F59E0B;"></span><span class="sb-ch-lbl"><em>I</em><sub>TCR</sub></span></span>' +
+      "          </span>" +
       "        </div>" +
       '        <div class="sb-scope-actions">' +
       '          <span class="sb-phi-pill" id="sb-phi-read">φ = 0.0°</span>' +
-      '          <button type="button" class="sb-freeze-btn" id="sb-freeze-btn" title="Freeze / Resume Live Scope">⏸ Freeze</button>' +
+      '          <button type="button" class="sb-freeze-btn" id="sb-freeze-btn" title="Freeze / Resume Live Scope"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.2" y="2.5" width="3.4" height="11" rx="1"/><rect x="9.4" y="2.5" width="3.4" height="11" rx="1"/></svg><span>Pause</span></button>' +
       "        </div>" +
       "      </div>" +
-      '      <div id="sb-canvas-host" data-max-h="332" style="flex:1;width:100%;min-width:0;display:flex;align-items:center;"><canvas id="sb-scope-canvas"></canvas></div>' +
+      '      <div id="sb-canvas-host" data-max-h="344" style="flex:1;width:100%;min-width:0;display:flex;align-items:center;"><canvas id="sb-scope-canvas"></canvas></div>' +
       "    </div>" +
       "  </div>" +
       '  <div class="sb-verdict" id="sb-verdict-box">' +
@@ -3517,13 +3523,13 @@
       const verdict =
         "<strong>Custom State (" +
         (state.auto ? "Auto PI" : "Manual α = " + alpha.toFixed(1) + "°") +
-        "):</strong> Q_load = +" +
+        "):</strong> <i>Q</i><sub>load</sub> = +" +
         Qload_k.toFixed(2) +
-        " kVAR, Q_C = −" +
+        " kVAR, <i>Q</i><sub>C</sub> = −" +
         Qc_k.toFixed(2) +
-        " kVAR, Q_TCR = +" +
+        " kVAR, <i>Q</i><sub>TCR</sub> = +" +
         (Qtcr / 1000).toFixed(2) +
-        " kVAR → <strong>Q_grid = " +
+        " kVAR → <strong><i>Q</i><sub>grid</sub> = " +
         (Qgrid >= 0 ? "+" : "−") +
         Math.abs(Qgrid).toFixed(0) +
         " VAR (" +
@@ -3635,7 +3641,8 @@
             : "φ = +" + Math.abs(phiDeg).toFixed(1) + "° Lead";
       phiRead.textContent = phiStr;
       phiRead.className = "sb-phi-pill" + (tel.cls ? " " + tel.cls : "");
-      chIaPill.style.setProperty("--ch-c", statusCol);
+      const iaDot = chIaPill ? chIaPill.querySelector(".sb-ch-bar") : null;
+      if (iaDot) iaDot.style.background = statusCol;
 
       regimeEl.textContent = tel.regime;
       regimeEl.className = "sb-status-pill" + (tel.cls ? " " + tel.cls : "");
@@ -3660,22 +3667,21 @@
       const W = canvas.width;
       const H = canvas.height;
 
-      // Deep Keysight phosphor screen backdrop
+      // Calm Slate-Navy oscilloscope backdrop (balanced contrast against light & dark themes)
       const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-      bgGrad.addColorStop(0, "#080E1B");
-      bgGrad.addColorStop(1, "#050912");
+      bgGrad.addColorStop(0, "#131C2E");
+      bgGrad.addColorStop(1, "#0E1625");
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Partition: Left 75% = Dual-Channel Scope, Right 25% = Live Vector Phasor
-      const phasorW = Math.max(115 * d, W * 0.25);
-      const scopeEnd = W - phasorW - 8 * d;
-      const ml = 36 * d,
-        mt = 10 * d,
+      // Full-width Dual-Channel Oscilloscope (100% width — crisp & uncluttered)
+      const ml = 42 * d,
+        mr = 16 * d,
+        mt = 14 * d,
         mb = 14 * d;
-      const gw = Math.max(120 * d, scopeEnd - ml);
+      const gw = Math.max(160 * d, W - ml - mr);
       const totalH = H - mt - mb;
-      const gap = 12 * d;
+      const gap = 16 * d;
       const chH = (totalH - gap) / 2;
 
       const ch1Top = mt;
@@ -3684,7 +3690,7 @@
       const ch2Mid = ch2Top + chH / 2;
 
       function drawGrid(yTop) {
-        ctx.strokeStyle = "rgba(148,163,184,0.08)";
+        ctx.strokeStyle = "rgba(148,163,184,0.09)";
         ctx.lineWidth = 0.8 * d;
         for (let i = 1; i < 8; i++) {
           const x = ml + (i / 8) * gw;
@@ -3707,18 +3713,18 @@
         ctx.moveTo(ml, yTop + chH / 2);
         ctx.lineTo(ml + gw, yTop + chH / 2);
         ctx.stroke();
-        ctx.strokeStyle = "rgba(148,163,184,0.18)";
+        ctx.strokeStyle = "rgba(148,163,184,0.16)";
         ctx.strokeRect(ml, yTop, gw, chH);
       }
       drawGrid(ch1Top);
       drawGrid(ch2Top);
 
-      const N = 260;
+      const N = 320;
       const cycles = 2; // 40 ms
       const phi = Math.atan2(tel.Q, tel.P); // +lagging, -leading
       const iPeakScaled = Math.min(310, tel.IL * Math.sqrt(2) * 10);
       const harmAmp = (tel.thd / 100) * iPeakScaled * 0.45;
-      const vScale = (chH * 0.43) / 350;
+      const vScale = (chH * 0.42) / 350;
       const iCol =
         tel.cls === "bad"
           ? "#FB7185"
@@ -3726,10 +3732,10 @@
             ? "#FBBF24"
             : "#34D399";
 
-      // CH1: V_a (glowing cyan)
+      // CH1: Va (clean sky blue)
       ctx.save();
-      ctx.shadowColor = "#38BDF8";
-      ctx.shadowBlur = 6 * d;
+      ctx.shadowColor = "rgba(56,189,248,0.35)";
+      ctx.shadowBlur = 3 * d;
       ctx.beginPath();
       ctx.strokeStyle = "#38BDF8";
       ctx.lineWidth = 1.9 * d;
@@ -3742,12 +3748,12 @@
       }
       ctx.stroke();
 
-      // CH1: 10*I_a (status-colored neon phosphor)
+      // CH1: 10*Ia (crisp status trace)
       ctx.shadowColor = iCol;
-      ctx.shadowBlur = 7 * d;
+      ctx.shadowBlur = 3 * d;
       ctx.beginPath();
       ctx.strokeStyle = iCol;
-      ctx.lineWidth = 2.3 * d;
+      ctx.lineWidth = 2.2 * d;
       for (let i = 0; i <= N; i++) {
         const th = (i / N) * cycles * TAU + animPhase;
         const x = ml + (i / N) * gw;
@@ -3762,17 +3768,17 @@
       ctx.stroke();
       ctx.restore();
 
-      // CH2: I_Cap_AB (sky blue) & Chopped I_TCR_AB (amber + translucent conduction fill!)
-      const iScale = (chH * 0.42) / 22;
+      // CH2: Capacitor current (sky blue) & Chopped TCR current (amber + soft fill)
+      const iScale = (chH * 0.41) / 22;
       const aRad = tel.alpha * DEG;
 
       ctx.save();
       ctx.beginPath();
-      ctx.strokeStyle = state.cap ? "#0EA5E9" : "rgba(148,163,184,0.32)";
-      ctx.lineWidth = 1.9 * d;
+      ctx.strokeStyle = state.cap ? "#38BDF8" : "rgba(148,163,184,0.3)";
+      ctx.lineWidth = 1.8 * d;
       if (state.cap) {
-        ctx.shadowColor = "#0EA5E9";
-        ctx.shadowBlur = 5 * d;
+        ctx.shadowColor = "rgba(56,189,248,0.3)";
+        ctx.shadowBlur = 3 * d;
       }
       for (let i = 0; i <= N; i++) {
         const th = (i / N) * cycles * TAU + animPhase;
@@ -3785,7 +3791,7 @@
       ctx.stroke();
       ctx.restore();
 
-      // Compute TCR points once for both translucent fill + glowing stroke
+      // Compute TCR points once for both translucent fill + crisp stroke
       const tcrPts = [];
       for (let i = 0; i <= N; i++) {
         const thRaw = (i / N) * cycles * TAU + animPhase;
@@ -3804,7 +3810,7 @@
         tcrPts.push([ml + (i / N) * gw, ch2Mid - itcr * iScale]);
       }
 
-      // Shaded TCR conduction pulse fill
+      // Soft shaded TCR conduction pulse fill
       if (tel.alpha < 179.5) {
         ctx.beginPath();
         ctx.moveTo(tcrPts[0][0], ch2Mid);
@@ -3812,16 +3818,16 @@
           ctx.lineTo(tcrPts[i][0], tcrPts[i][1]);
         ctx.lineTo(tcrPts[tcrPts.length - 1][0], ch2Mid);
         ctx.closePath();
-        ctx.fillStyle = "rgba(251, 191, 36, 0.16)";
+        ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
         ctx.fill();
       }
 
       ctx.save();
-      ctx.shadowColor = "#FBBF24";
-      ctx.shadowBlur = 7 * d;
+      ctx.shadowColor = "rgba(251,191,36,0.35)";
+      ctx.shadowBlur = 3 * d;
       ctx.beginPath();
       ctx.strokeStyle = "#FBBF24";
-      ctx.lineWidth = 2.3 * d;
+      ctx.lineWidth = 2.2 * d;
       for (let i = 0; i < tcrPts.length; i++) {
         if (i === 0) ctx.moveTo(tcrPts[i][0], tcrPts[i][1]);
         else ctx.lineTo(tcrPts[i][0], tcrPts[i][1]);
@@ -3829,143 +3835,38 @@
       ctx.stroke();
       ctx.restore();
 
-      // Vertical dashed Firing Angle α Trigger Cursor on Ch2 (tracks first ignition instant!)
+      // Vertical dashed Firing Angle α Trigger Cursor on Ch2
       if (tel.alpha < 179.5) {
         const relA = (((aRad - animPhase) % TAU) + TAU) % TAU;
         const triggerX = ml + (relA / (cycles * TAU)) * gw;
         if (triggerX > ml + 8 * d && triggerX < ml + gw - 8 * d) {
           ctx.save();
           ctx.setLineDash([4 * d, 3 * d]);
-          ctx.strokeStyle = "rgba(251, 191, 36, 0.72)";
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.65)";
           ctx.lineWidth = 1.2 * d;
           ctx.beginPath();
           ctx.moveTo(triggerX, ch2Top + 2 * d);
           ctx.lineTo(triggerX, ch2Top + chH - 2 * d);
           ctx.stroke();
           ctx.setLineDash([]);
-          setFont(ctx, 8.5, "800");
+          setFont(ctx, 9, "700");
           ctx.fillStyle = "#FDE68A";
-          ctx.textAlign = triggerX > ml + gw - 54 * d ? "right" : "left";
+          ctx.textAlign = triggerX > ml + gw - 62 * d ? "right" : "left";
           ctx.fillText(
-            "α=" + tel.alpha.toFixed(0) + "°",
-            triggerX + (triggerX > ml + gw - 54 * d ? -4 * d : 4 * d),
-            ch2Top + 11 * d,
+            "α = " + tel.alpha.toFixed(0) + "°",
+            triggerX + (triggerX > ml + gw - 62 * d ? -5 * d : 5 * d),
+            ch2Top + 13 * d,
           );
           ctx.restore();
         }
       }
 
-      // Clean Channel Tags on left margin (never overlapping waves!)
-      setFont(ctx, 9, "800");
+      // Clean Channel Labels on left margin
+      setFont(ctx, 9.5, "800");
       ctx.textAlign = "right";
       ctx.fillStyle = "#94A3B8";
-      ctx.fillText("Ch1", ml - 6 * d, ch1Mid + 3 * d);
-      ctx.fillText("Ch2", ml - 6 * d, ch2Mid + 3 * d);
-
-      // ─── RIGHT PANEL INSIDE SCOPE: LIVE VECTOR PHASOR (V_a vs I_a) ───
-      const pX0 = scopeEnd + 8 * d;
-      const pBoxW = W - pX0 - 6 * d;
-      const pCx = pX0 + pBoxW / 2;
-      const pCy = mt + totalH / 2 + 4 * d;
-      const pR = Math.min(pBoxW * 0.4, totalH * 0.34);
-
-      ctx.strokeStyle = "rgba(148,163,184,0.16)";
-      ctx.lineWidth = 1 * d;
-      ctx.strokeRect(pX0, mt, pBoxW, totalH);
-
-      setFont(ctx, 8.5, "800");
-      ctx.fillStyle = "#94A3B8";
-      ctx.textAlign = "center";
-      ctx.fillText("LIVE PHASOR", pCx, mt + 13 * d);
-
-      // Polar circle & quadrature crosshairs
-      ctx.strokeStyle = "rgba(148,163,184,0.18)";
-      ctx.beginPath();
-      ctx.arc(pCx, pCy, pR, 0, TAU);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(pCx, pCy, pR * 0.55, 0, TAU);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(pCx - pR - 4 * d, pCy);
-      ctx.lineTo(pCx + pR + 4 * d, pCy);
-      ctx.moveTo(pCx, pCy - pR - 4 * d);
-      ctx.lineTo(pCx, pCy + pR + 4 * d);
-      ctx.stroke();
-
-      setFont(ctx, 7.5, "700");
-      ctx.fillStyle = "rgba(148,163,184,0.65)";
-      ctx.fillText("+90° Lead", pCx, pCy - pR - 7 * d);
-      ctx.fillText("−90° Lag", pCx, pCy + pR + 13 * d);
-
-      // Draw shaded phase-angle arc φ between V_a (0°) and I_a (-phi in canvas coords: lag is downward!)
-      // In phasor convention: V_a = 0° (+X). Lagging current (Q>0, phi>0) lags clockwise -> +y in canvas (+phi angle).
-      // Leading current (Q<0, phi<0) leads counter-clockwise -> -y in canvas (phi < 0).
-      if (Math.abs(phi) > 0.04) {
-        ctx.beginPath();
-        ctx.moveTo(pCx, pCy);
-        ctx.arc(pCx, pCy, pR * 0.45, 0, phi, phi < 0);
-        ctx.closePath();
-        ctx.fillStyle =
-          tel.cls === "bad" ? "rgba(244,63,94,0.28)" : "rgba(251,191,36,0.26)";
-        ctx.fill();
-      }
-
-      // Helper to draw glowing arrow vector with collision-free labels
-      function drawVector(ang, len, col, label, labelOffsetY) {
-        const ex = pCx + Math.cos(ang) * len;
-        const ey = pCy + Math.sin(ang) * len;
-        ctx.save();
-        ctx.shadowColor = col;
-        ctx.shadowBlur = 7 * d;
-        ctx.strokeStyle = col;
-        ctx.fillStyle = col;
-        ctx.lineWidth = 2.4 * d;
-        ctx.beginPath();
-        ctx.moveTo(pCx, pCy);
-        ctx.lineTo(ex, ey);
-        ctx.stroke();
-        const ah = 7 * d;
-        ctx.beginPath();
-        ctx.moveTo(ex, ey);
-        ctx.lineTo(
-          ex - ah * Math.cos(ang - 0.42),
-          ey - ah * Math.sin(ang - 0.42),
-        );
-        ctx.lineTo(
-          ex - ah * Math.cos(ang + 0.42),
-          ey - ah * Math.sin(ang + 0.42),
-        );
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-
-        setFont(ctx, 9, "800");
-        ctx.fillStyle = col;
-        ctx.textAlign = "center";
-        if (labelOffsetY !== undefined) {
-          ctx.fillText(label, pCx + len * 0.62, pCy + labelOffsetY * d);
-        } else {
-          ctx.fillText(
-            label,
-            pCx + Math.cos(ang) * (len + 13 * d),
-            pCy + Math.sin(ang) * (len + 13 * d) + 3 * d,
-          );
-        }
-      }
-
-      const nearInPhase = Math.abs(phi) < 0.28;
-      // Reference Voltage Vector V_a (fixed at 0°)
-      drawVector(0, pR * 0.88, "#38BDF8", "V_a", nearInPhase ? -10 : -11);
-      // Live Current Vector I_a (scales cleanly with feeder current I_L!)
-      const iLen = pR * Math.min(0.92, Math.max(0.48, (tel.IL / 21) * 0.9));
-      drawVector(phi, iLen, iCol, "I_a", nearInPhase ? 16 : undefined);
-
-      // Bottom readout inside phasor box
-      setFont(ctx, 8.5, "800");
-      ctx.fillStyle = iCol;
-      ctx.textAlign = "center";
-      ctx.fillText("PF = " + tel.PF.toFixed(3), pCx, mt + totalH - 7 * d);
+      ctx.fillText("Ch1", ml - 8 * d, ch1Mid + 3 * d);
+      ctx.fillText("Ch2", ml - 8 * d, ch2Mid + 3 * d);
     }
 
     function applyPreset(key) {
@@ -4074,10 +3975,14 @@
     // Freeze / Resume oscilloscope button
     freezeBtn.addEventListener("click", () => {
       state.frozen = !state.frozen;
-      freezeBtn.textContent = state.frozen ? "▶ Resume" : "⏸ Freeze";
+      freezeBtn.innerHTML = state.frozen
+        ? '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.7a.8.8 0 0 1 1.2-.7l8.2 5.3a.8.8 0 0 1 0 1.4l-8.2 5.3a.8.8 0 0 1-1.2-.7V2.7Z"/></svg><span>Resume</span>'
+        : '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.2" y="2.5" width="3.4" height="11" rx="1"/><rect x="9.4" y="2.5" width="3.4" height="11" rx="1"/></svg><span>Pause</span>';
       freezeBtn.classList.toggle("is-frozen", state.frozen);
       liveBadge.classList.toggle("is-frozen", state.frozen);
-      liveBadge.innerHTML = state.frozen ? "<i></i>HOLD" : "<i></i>LIVE 50 Hz";
+      liveBadge.innerHTML = state.frozen
+        ? '<span class="sb-live-pulse"></span>HOLD'
+        : '<span class="sb-live-pulse"></span>LIVE 50 Hz';
     });
 
     function loop() {
@@ -4256,7 +4161,7 @@
       ctx.textAlign = "right";
       ctx.fillStyle = theme.err;
       ctx.fillText(
-        "■ Inside Δ-Branch I_TCR (Case 1, α=130.09°)",
+        "■ Inside Δ-Branch TCR Current (Case 1, α = 130.09°)",
         ml + gw - 4 * d,
         mt + 4 * d,
       );

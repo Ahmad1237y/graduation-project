@@ -10,13 +10,13 @@
   "use strict";
 
   const FULL_MODEL_ZONES = [
-    { goto: 31, left: "3.73%",  top: "22.72%", width: "26.60%", height: "14.04%", clr: "#0284C7", layer: "power",   label: "Area 1 — 11 kV Utility Grid & 1 MVA Transformer" },
-    { goto: 32, left: "38.18%", top: "20.20%", width: "61.65%", height: "15.15%", clr: "#EA580C", layer: "power",   label: "Area 2 — Static RL Load & 20 HP Induction Motor" },
-    { goto: 33, left: "33.99%", top: "36.32%", width: "15.81%", height: "30.39%", clr: "#0EA5E9", layer: "power",   label: "Area 3 — Delta Fixed Capacitor Bank (3×111 µF)" },
-    { goto: 34, left: "52.57%", top: "36.32%", width: "25.41%", height: "41.09%", clr: "#E11D48", layer: "power",   label: "Area 4 — Delta TCR Unit (3×91.28 mH + 6 SCRs)" },
-    { goto: 35, left: "21.42%", top: "0.22%",  width: "38.46%", height: "19.19%", clr: "#10B981", layer: "control", label: "Area 5 — Power Measurement, 300 Hz LPF & Feedback" },
-    { goto: 36, left: "0.15%",  top: "37.71%", width: "33.00%", height: "29.00%", clr: "#D97706", layer: "control", label: "Area 6 — Anti-Windup PI & TRIAC_Control_Circuit" },
-    { goto: 38, left: "1.64%",  top: "76.21%", width: "42.17%", height: "23.54%", clr: "#06B6D4", layer: "scopes",  label: "Area 7 — Dual Scopes & Phase-A Signal Conditioning (×10)" },
+    { goto: 31, left: "4.70%",  top: "21.98%", width: "25.31%", height: "15.39%", clr: "#0284C7", layer: "power",   label: "Area 1 — 11 kV Utility Grid & 1 MVA Transformer" },
+    { goto: 32, left: "36.78%", top: "18.87%", width: "62.01%", height: "15.57%", clr: "#EA580C", layer: "power",   label: "Area 2 — Static RL Load & 20 HP Induction Motor" },
+    { goto: 33, left: "33.21%", top: "37.61%", width: "21.14%", height: "33.47%", clr: "#0EA5E9", layer: "power",   label: "Area 3 — Delta Fixed Capacitor Bank (3×111 µF)" },
+    { goto: 34, left: "55.67%", top: "37.61%", width: "27.87%", height: "42.27%", clr: "#E11D48", layer: "power",   label: "Area 4 — Delta TCR Unit (3×91.28 mH + 6 SCRs)" },
+    { goto: 35, left: "21.51%", top: "0.21%",  width: "36.60%", height: "18.53%", clr: "#10B981", layer: "control", label: "Area 5 — Power Measurement, 300 Hz LPF & Feedback" },
+    { goto: 36, left: "0.14%",  top: "37.61%", width: "32.53%", height: "30.84%", clr: "#D97706", layer: "control", label: "Area 6 — Anti-Windup PI & TRIAC Control Circuit" },
+    { goto: 38, left: "2.71%",  top: "76.56%", width: "40.13%", height: "23.19%", clr: "#06B6D4", layer: "scopes",  label: "Area 7 — Dual Scopes & Phase-A Signal Conditioning (×10)" },
   ];
 
   const LAYER_INDICES = {

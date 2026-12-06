@@ -4178,9 +4178,11 @@
                 </div>
                 <p style="font-size: 0.95rem; line-height: 1.45">
                   In a balanced 3-phase \(\Delta\)-connected TCR, all
-                  <strong
-                    >triplen harmonics (\(3\text{rd}, 9\text{th},
-                    15\text{th}\))</strong
+                  <strong style="font-size: inherit"
+                    >triplen harmonics
+                    <span class="nowrap"
+                      >(\(3\text{rd}, 9\text{th}, 15\text{th}\))</span
+                    ></strong
                   >
                   circulate inside the closed \(\Delta\) loop and never enter
                   the utility grid — so only \(5\text{th}\) and \(7\text{th}\)
@@ -4391,14 +4393,18 @@
               <div class="presenter-avatar">
                 <img src="assets/team/abdo-bakhit.jpg" alt="Abdo Bakhit Abdel-Hafiz" />
               </div>
-              <span class="speaker-name">Abdo Bakhit Abdel-Hafiz</span>
+              <span class="speaker-name"
+                >Abdo Bakhit <span class="nowrap">Abdel&#8209;Hafiz</span></span
+              >
               <span class="speaker-id">ID: 20220825</span>
             </div>
             <div class="presenter-chip">
               <div class="presenter-avatar">
                 <img src="assets/team/hassan-mohamed.jpg" alt="Hassan Mohamed Abdel Moneim" />
               </div>
-              <span class="speaker-name">Hassan Mohamed Abdel Moneim</span>
+              <span class="speaker-name"
+                >Hassan Mohamed <span class="nowrap">Abdel Moneim</span></span
+              >
               <span class="speaker-id">ID: 20220853</span>
             </div>
           </div>
@@ -5349,8 +5355,11 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                   >
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v10m-3-7h4.5a2 2 0 010 4H10a2 2 0 000 4h5" />
+                    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                    <path d="M7 21h10" />
+                    <path d="M12 3v18" />
+                    <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
                   </svg>
                 </div>
                 <span class="why-svc-num">03 · VALUE</span>
@@ -5396,7 +5405,10 @@
                   alt="Ahmed Mohamed Abdel-Moaty"
                 />
               </div>
-              <span class="speaker-name">Ahmed Mohamed Abdel-Moaty</span>
+              <span class="speaker-name"
+                >Ahmed Mohamed
+                <span class="nowrap">Abdel&#8209;Moaty</span></span
+              >
               <span class="speaker-id">ID: 20220967</span>
             </div>
             <div class="presenter-chip">
@@ -5422,7 +5434,7 @@
             <div>
               <div class="slide-kicker">
                 Section 07 · Complete Simscape Electrical Architecture
-                (pf_correction.slx)
+                (<span style="text-transform: none; letter-spacing: 0.4px">pf_correction.slx</span>)
               </div>
               <h2 class="slide-title">7-Area MATLAB/Simulink Model Overview</h2>
             </div>
@@ -5511,7 +5523,8 @@
                     class="zoom-btn fm-fs-btn"
                     data-lightbox-src="assets/svc_sim/fig_ch3_full_model.png"
                   >
-                    ⛶ Fullscreen
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                    Fullscreen
                   </button>
                 </div>
               </div>
@@ -5640,7 +5653,7 @@
               </h2>
             </div>
             <div class="sim-breadcrumb">
-              <button class="sim-bc-btn is-full" data-goto="30">⊞ Full</button>
+              <button class="sim-bc-btn is-full" data-goto="30"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>Full</button>
               <span class="sim-bc-sep" aria-hidden="true"></span>
               <button class="sim-bc-btn active" style="--bc-c: var(--cap)" data-goto="31"><i class="sim-bc-dot"></i>Area 1</button>
               <span class="sim-bc-arrow">›</span>
@@ -5675,7 +5688,8 @@
                     >
                   </div>
                   <button type="button" class="sim-cap-zoom" title="Open Fullscreen Diagram">
-                    ⛶ Zoom
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                    Zoom
                   </button>
                 </div>
               </div>
@@ -5699,7 +5713,7 @@
                   <div class="sim-step-pane active">
                     <div class="sim-step-title">Step 1 — Continuous Solver</div>
                     <div class="sim-step-badges">
-                      <span class="sim-blk-pill">Block: powergui</span>
+                      <span class="sim-blk-pill">Powergui Solver</span>
                       <span class="sim-val-pill">Mode: Continuous</span>
                     </div>
                     <p class="sim-step-desc">
@@ -5715,7 +5729,7 @@
                       Step 2 — 11 kV Utility Grid Source
                     </div>
                     <div class="sim-step-badges">
-                      <span class="sim-blk-pill">Block: 3-Phase Supply</span>
+                      <span class="sim-blk-pill">3-Phase Utility Supply</span>
                       <span class="sim-val-pill"
                         >\(11\text{ kV}\) · \(50\text{ Hz}\) · \(30\text{ MVA}\) · \(X/R = 7\)</span
                       >
@@ -5737,7 +5751,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Block: 3-Phase Transformer</span
+                        >3-Phase Step-Down Transformer</span
                       >
                       <span class="sim-val-pill"
                         >\(1\text{ MVA}\) · \(11\text{ kV}\,\Delta\,(D_1) / 400\text{ V}\,Y_g\)</span
@@ -5758,18 +5772,18 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Block: Three-Phase V-I Measurement</span
+                        >Three-Phase V–I Measurement</span
                       >
                       <span class="sim-val-pill"
-                        >Goto: Vabc_meas &amp; Iabc_meas</span
+                        >Outputs: \(V_{abc}\) &amp; \(I_{abc}\)</span
                       >
                     </div>
                     <p class="sim-step-desc">
                       Placed directly after the transformer at the
                       <strong>Point of Common Coupling (PCC)</strong> to measure
                       total grid voltage and net current, sending
-                      <strong><code class="mono">Vabc_meas</code></strong> and
-                      <strong><code class="mono">Iabc_meas</code></strong>
+                      <strong>\(V_{abc}\)</strong> and
+                      <strong>\(I_{abc}\)</strong> measurement signals
                       wirelessly to the controller and scopes.
                     </p>
                   </div>
@@ -5814,7 +5828,8 @@
 
                 <div class="sim-pager-foot">
                   <button class="sim-pager-nav sim-prev-step">
-                    ‹ Prev Step
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+                    <span>Prev Step</span>
                   </button>
                   <div class="sim-pager-dots">
                     <button
@@ -5828,7 +5843,8 @@
                     <button class="sim-pager-dot" aria-label="Proof 2"></button>
                   </div>
                   <button class="sim-pager-nav sim-next-step">
-                    Next Step ›
+                    <span>Next Step</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                   </button>
                 </div>
               </div>
@@ -5863,7 +5879,7 @@
               </h2>
             </div>
             <div class="sim-breadcrumb">
-              <button class="sim-bc-btn is-full" data-goto="30">⊞ Full</button>
+              <button class="sim-bc-btn is-full" data-goto="30"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>Full</button>
               <span class="sim-bc-sep" aria-hidden="true"></span>
               <button class="sim-bc-btn" style="--bc-c: var(--cap)" data-goto="31"><i class="sim-bc-dot"></i>Area 1</button>
               <span class="sim-bc-arrow">›</span>
@@ -5894,11 +5910,12 @@
                   <div class="sim-cap-main">
                     <span class="sim-cap-badge"><i class="sim-cap-dot"></i>Area 02</span>
                     <span class="sim-cap-text"
-                      >3-Phase Parallel RLC Load · Switch 1 (Motor_ON_OFF_Switch) · 20 HP Motor</span
+                      >3-Phase Parallel RLC Load · Switch 1 (Motor Switch) · 20 HP Motor</span
                     >
                   </div>
                   <button type="button" class="sim-cap-zoom" title="Open Fullscreen Diagram">
-                    ⛶ Zoom
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                    Zoom
                   </button>
                 </div>
               </div>
@@ -5922,7 +5939,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Block: 3-Phase Parallel RLC Load</span
+                        >3-Phase Parallel RLC Load</span
                       >
                       <span class="sim-val-pill"
                         >\(P = 4.42\text{ kW}\) · \(Q_L = +5.00\text{ kVAR}\) · \(\text{PF} = 0.662\)</span
@@ -5943,15 +5960,15 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: Motor_ON_OFF_Switch &amp; Motor_Breaker</span
+                        >Motor Control Switch &amp; Breaker</span
                       >
                       <span class="sim-val-pill"
                         >1 = Motor ON · 0 = Motor OFF</span
                       >
                     </div>
                     <p class="sim-step-desc">
-                      <strong>Switch 1</strong> opens or closes
-                      <code class="mono">Motor_Breaker</code> so we can test the
+                      <strong>Switch 1</strong> opens or closes the
+                      <strong>Motor Breaker</strong> so we can test the
                       SVC under both <strong>Full Load</strong> (<code
                         class="mono"
                         >1 = ON</code
@@ -5967,8 +5984,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: Induction_Motor_20HP &amp;
-                        Motor_Torque_Tm</span
+                        >20 HP Induction Motor &amp; Torque Step (\(T_m\))</span
                       >
                       <span class="sim-val-pill"
                         >\(1.832\text{ kW}\) · \(+8.31\text{ kVAR}\) · \(T_m = 9.2\text{ N}\cdot\text{m}\) at \(t = 1.0\text{ s}\)</span
@@ -5988,7 +6004,8 @@
 
                 <div class="sim-pager-foot">
                   <button class="sim-pager-nav sim-prev-step">
-                    ‹ Prev Step
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+                    <span>Prev Step</span>
                   </button>
                   <div class="sim-pager-dots">
                     <button
@@ -5999,7 +6016,8 @@
                     <button class="sim-pager-dot" aria-label="Step 3"></button>
                   </div>
                   <button class="sim-pager-nav sim-next-step">
-                    Next Step ›
+                    <span>Next Step</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                   </button>
                 </div>
               </div>
@@ -6034,7 +6052,7 @@
               </h2>
             </div>
             <div class="sim-breadcrumb">
-              <button class="sim-bc-btn is-full" data-goto="30">⊞ Full</button>
+              <button class="sim-bc-btn is-full" data-goto="30"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>Full</button>
               <span class="sim-bc-sep" aria-hidden="true"></span>
               <button class="sim-bc-btn" style="--bc-c: var(--cap)" data-goto="31"><i class="sim-bc-dot"></i>Area 1</button>
               <span class="sim-bc-arrow">›</span>
@@ -6065,11 +6083,12 @@
                   <div class="sim-cap-main">
                     <span class="sim-cap-badge"><i class="sim-cap-dot"></i>Area 03</span>
                     <span class="sim-cap-text"
-                      >Switch 2 (Cap_ON_OFF_Switch) · Cap_Breaker · 3×111 µF Δ Bank · I_Cap_AB</span
+                      >Switch 2 (Cap Switch) · Cap Breaker · 3×111 µF Δ Bank · Cap Current Sensor</span
                     >
                   </div>
                   <button type="button" class="sim-cap-zoom" title="Open Fullscreen Diagram">
-                    ⛶ Zoom
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                    Zoom
                   </button>
                 </div>
               </div>
@@ -6095,7 +6114,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: Cap_ON_OFF_Switch &amp; Cap_Breaker</span
+                        >Capacitor Switch &amp; Breaker</span
                       >
                       <span class="sim-val-pill">1 = Cap ON · 0 = Cap OFF</span>
                     </div>
@@ -6114,7 +6133,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: Cap_AB_111uF, Cap_BC, Cap_CA</span
+                        >Delta Capacitors: \(C_{AB},\, C_{BC},\, C_{CA}\)</span
                       >
                       <span class="sim-val-pill"
                         >\(3 \times 111\;\mu\text{F}\) · \(X_{C\Delta} = 28.68\;\Omega\) · \(Q_C = -16.74\text{ kVAR}\)</span
@@ -6136,7 +6155,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: I_Cap_AB &amp; Goto_I_Cap_AB</span
+                        >Current Sensor: \(I_{\text{Cap},AB}\)</span
                       >
                       <span class="sim-val-pill"
                         >\(I_{C,\Delta} = 13.95\text{ A}_{\text{rms}}\) · \(\pm 19.73\text{ A}_{\text{pk}}\)</span
@@ -6188,7 +6207,8 @@
 
                 <div class="sim-pager-foot">
                   <button class="sim-pager-nav sim-prev-step">
-                    ‹ Prev Step
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+                    <span>Prev Step</span>
                   </button>
                   <div class="sim-pager-dots">
                     <button
@@ -6201,7 +6221,8 @@
                     <button class="sim-pager-dot" aria-label="Proof 2"></button>
                   </div>
                   <button class="sim-pager-nav sim-next-step">
-                    Next Step ›
+                    <span>Next Step</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                   </button>
                 </div>
               </div>
@@ -6235,7 +6256,7 @@
               </h2>
             </div>
             <div class="sim-breadcrumb">
-              <button class="sim-bc-btn is-full" data-goto="30">⊞ Full</button>
+              <button class="sim-bc-btn is-full" data-goto="30"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>Full</button>
               <span class="sim-bc-sep" aria-hidden="true"></span>
               <button class="sim-bc-btn" style="--bc-c: var(--cap)" data-goto="31"><i class="sim-bc-dot"></i>Area 1</button>
               <span class="sim-bc-arrow">›</span>
@@ -6266,11 +6287,12 @@
                   <div class="sim-cap-main">
                     <span class="sim-cap-badge"><i class="sim-cap-dot"></i>Area 04</span>
                     <span class="sim-cap-text"
-                      >L_TCR_AB/BC/CA (91.28 mH) · 6 Anti-Parallel Thyristors · Gate Tags · I_TCR_AB</span
+                      >Delta TCR Reactors (91.28 mH) · 6 Anti-Parallel Thyristors · Gate Pulses · TCR Current</span
                     >
                   </div>
                   <button type="button" class="sim-cap-zoom" title="Open Fullscreen Diagram">
-                    ⛶ Zoom
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                    Zoom
                   </button>
                 </div>
               </div>
@@ -6296,7 +6318,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: L_TCR_AB, L_TCR_BC, L_TCR_CA</span
+                        >Delta Reactors: \(L_{\text{TCR}}\) (AB · BC · CA)</span
                       >
                       <span class="sim-val-pill"
                         >\(3 \times 91.28\text{ mH}\) · \(X_L = X_C = 28.68\;\Omega\)</span
@@ -6317,7 +6339,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: Thyristor_Pos &amp; Thyristor_Neg (×3)</span
+                        >Positive &amp; Negative Thyristors (×3)</span
                       >
                       <span class="sim-val-pill">Gates: \(G_{AB,p}\ldots G_{CA,n}\)</span>
                     </div>
@@ -6393,7 +6415,8 @@
 
                 <div class="sim-pager-foot">
                   <button class="sim-pager-nav sim-prev-step">
-                    ‹ Prev Step
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+                    <span>Prev Step</span>
                   </button>
                   <div class="sim-pager-dots">
                     <button
@@ -6406,7 +6429,8 @@
                     <button class="sim-pager-dot" aria-label="Proof 2"></button>
                   </div>
                   <button class="sim-pager-nav sim-next-step">
-                    Next Step ›
+                    <span>Next Step</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                   </button>
                 </div>
               </div>
@@ -6443,7 +6467,7 @@
               </h2>
             </div>
             <div class="sim-breadcrumb">
-              <button class="sim-bc-btn is-full" data-goto="30">⊞ Full</button>
+              <button class="sim-bc-btn is-full" data-goto="30"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>Full</button>
               <span class="sim-bc-sep" aria-hidden="true"></span>
               <button class="sim-bc-btn" style="--bc-c: var(--cap)" data-goto="31"><i class="sim-bc-dot"></i>Area 1</button>
               <span class="sim-bc-arrow">›</span>
@@ -6473,7 +6497,7 @@
                   data-widget-pane="lpf-live-pane"
                   data-mode="image"
                   data-src="assets/svc_sim/fig_ch3_area5.png"
-                  data-cap="Power (3ph, Instantaneous) · LPF_P &amp; LPF_Q (20 ms) · PF Calculator"
+                  data-cap="Power (3ph, Instantaneous) · P &amp; Q Low-Pass Filters (20 ms) · PF Calculator"
                 >
                   Area 5 Schematic
                 </button>
@@ -6520,11 +6544,12 @@
                   <div class="sim-cap-main">
                     <span class="sim-cap-badge"><i class="sim-cap-dot"></i>Area 05</span>
                     <span id="cap-area5" class="sim-cap-text"
-                      >Power (3ph, Instantaneous) · LPF_P &amp; LPF_Q (20 ms) · PF Calculator</span
+                      >Power (3ph, Instantaneous) · P &amp; Q Low-Pass Filters (20 ms) · PF Calculator</span
                     >
                   </div>
                   <button type="button" class="sim-cap-zoom" title="Open Fullscreen Diagram">
-                    ⛶ Zoom
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                    Zoom
                   </button>
                 </div>
               </div>
@@ -6548,16 +6573,16 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Block: Power (3ph, Instantaneous)</span
+                        >Power (3ph, Instantaneous)</span
                       >
                       <span class="sim-val-pill"
-                        >Inputs: Vabc_meas &amp; Iabc_meas</span
+                        >Inputs: \(V_{abc}\) &amp; \(I_{abc}\)</span
                       >
                     </div>
                     <p class="sim-step-desc">
                       Receives
-                      <strong><code class="mono">Vabc_meas</code></strong> and
-                      <strong><code class="mono">Iabc_meas</code></strong> from
+                      <strong>\(V_{abc}\)</strong> and
+                      <strong>\(I_{abc}\)</strong> from
                       Area 1 and calculates instantaneous active power
                       <strong>\(P\)</strong> and reactive power
                       <strong>\(Q\)</strong> continuously in real time.
@@ -6570,7 +6595,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: LPF_P &amp; LPF_Q</span
+                        >Low-Pass Filters: \(\text{LPF}_P\) &amp; \(\text{LPF}_Q\)</span
                       >
                       <span class="sim-val-pill"
                         >\(G(s) = \frac{1}{0.02s+1}\) · \(\tau = 20\text{ ms}\) · \(97.35\%\) Rejection</span
@@ -6582,7 +6607,7 @@
                       These two <strong>\(20\text{ ms}\) low-pass filters
                       remove \(97.35\%\) of the ripple</strong> and send clean
                       feedback
-                      <strong><code class="mono">Q_grid_meas</code></strong> to
+                      <strong>\(Q_{\text{grid}}\)</strong> to
                       the PI controller in Area 6.
                     </p>
                   </div>
@@ -6593,7 +6618,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: Product → Add → Sqrt → Divide</span
+                        >Product → Add → Sqrt → Divide</span
                       >
                       <span class="sim-val-pill"
                         >Output: \(\text{PF} = 1.0000\)</span
@@ -6616,7 +6641,8 @@
 
                 <div class="sim-pager-foot">
                   <button class="sim-pager-nav sim-prev-step">
-                    ‹ Prev Step
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+                    <span>Prev Step</span>
                   </button>
                   <div class="sim-pager-dots">
                     <button
@@ -6627,7 +6653,8 @@
                     <button class="sim-pager-dot" aria-label="Step 3"></button>
                   </div>
                   <button class="sim-pager-nav sim-next-step">
-                    Next Step ›
+                    <span>Next Step</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                   </button>
                 </div>
               </div>
@@ -6663,7 +6690,7 @@
               </h2>
             </div>
             <div class="sim-breadcrumb">
-              <button class="sim-bc-btn is-full" data-goto="30">⊞ Full</button>
+              <button class="sim-bc-btn is-full" data-goto="30"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>Full</button>
               <span class="sim-bc-sep" aria-hidden="true"></span>
               <button class="sim-bc-btn" style="--bc-c: var(--cap)" data-goto="31"><i class="sim-bc-dot"></i>Area 1</button>
               <span class="sim-bc-arrow">›</span>
@@ -6694,11 +6721,12 @@
                   <div class="sim-cap-main">
                     <span class="sim-cap-badge"><i class="sim-cap-dot"></i>Area 06 · PI</span>
                     <span class="sim-cap-text"
-                      >Digital Readouts · Target_Q = 0 · Closed_Loop_PI · Manual_Auto_Switch</span
+                      >Digital Readouts · Target Q = 0 · Closed-Loop PI · Manual / Auto Switch</span
                     >
                   </div>
                   <button type="button" class="sim-cap-zoom" title="Open Fullscreen Diagram">
-                    ⛶ Zoom
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                    Zoom
                   </button>
                 </div>
               </div>
@@ -6722,7 +6750,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: P &amp; Q · Power Factor · Firing_Angle</span
+                        >Displays: \(P\) &amp; \(Q\) · Power Factor · Firing Angle \(\alpha\)</span
                       >
                       <span class="sim-val-pill"
                         >\(6{,}252\text{ W}\) · \(-4.3\text{ VAR}\) · \(\text{PF} = 1.0000\)</span
@@ -6744,7 +6772,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: Target_Q · Sum_Q_err · Closed_Loop_PI</span
+                        >Target \(Q\) · Error Sum · Closed-Loop PI</span
                       >
                       <span class="sim-val-pill"
                         >\(K_p = 0.004\) · \(K_i = 0.25\) · Clamp \([90^\circ,\, 180^\circ]\)</span
@@ -6752,9 +6780,9 @@
                     </div>
                     <p class="sim-step-desc">
                       Subtracts
-                      <strong><code class="mono">Target_Q_grid_var = 0</code></strong>
+                      <strong>\(Q_{\text{ref}} = 0\)</strong>
                       from measured
-                      <strong><code class="mono">Q_grid_meas</code></strong>.
+                      <strong>\(Q_{\text{grid}}\)</strong>.
                       The <strong>PI Controller</strong> (with
                       \([90^\circ,\, 180^\circ]\) anti-windup clamping)
                       automatically adjusts <strong>\(\alpha\)</strong> until
@@ -6768,10 +6796,10 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: Manual_Auto_Switch &amp; Alpha_Manual_deg</span
+                        >Manual / Auto Switch &amp; Manual \(\alpha\)</span
                       >
                       <span class="sim-val-pill"
-                        >Switch 3 → Feeds TRIAC_Control_Circuit</span
+                        >Switch 3 → Feeds TRIAC Control Circuit</span
                       >
                     </div>
                     <p class="sim-step-desc">
@@ -6779,8 +6807,8 @@
                       <strong>Closed-Loop Auto PI control</strong> (bottom
                       position) or a
                       <strong>Manual fixed firing angle \(\alpha\)</strong> (top
-                      position) and sends the chosen angle into
-                      <strong><code class="mono">TRIAC_Control_Circuit</code></strong>
+                      position) and sends the chosen angle into the
+                      <strong>TRIAC Control Circuit</strong>
                       (explained on the next slide).
                     </p>
                   </div>
@@ -6788,7 +6816,8 @@
 
                 <div class="sim-pager-foot">
                   <button class="sim-pager-nav sim-prev-step">
-                    ‹ Prev Step
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+                    <span>Prev Step</span>
                   </button>
                   <div class="sim-pager-dots">
                     <button
@@ -6799,7 +6828,8 @@
                     <button class="sim-pager-dot" aria-label="Step 3"></button>
                   </div>
                   <button class="sim-pager-nav sim-next-step">
-                    Next Step ›
+                    <span>Next Step</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                   </button>
                 </div>
               </div>
@@ -6830,11 +6860,11 @@
                 Synchronized Gate Firing
               </div>
               <h2 class="slide-title">
-                Inside TRIAC_Control_Circuit: Converting \(\alpha\) into 6 Gate Pulses
+                Inside TRIAC Control Circuit: Converting \(\alpha\) into 6 Gate Pulses
               </h2>
             </div>
             <div class="sim-breadcrumb">
-              <button class="sim-bc-btn is-full" data-goto="30">⊞ Full</button>
+              <button class="sim-bc-btn is-full" data-goto="30"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>Full</button>
               <span class="sim-bc-sep" aria-hidden="true"></span>
               <button class="sim-bc-btn" style="--bc-c: var(--cap)" data-goto="31"><i class="sim-bc-dot"></i>Area 1</button>
               <span class="sim-bc-arrow">›</span>
@@ -6865,11 +6895,12 @@
                   <div class="sim-cap-main">
                     <span class="sim-cap-badge"><i class="sim-cap-dot"></i>Area 06 · TRIAC</span>
                     <span class="sim-cap-text"
-                      >Alpha_Sat · 1/18000 · Vabc→VΔ [3×3] · Var_Delay · 6-Pulse AND Gates</span
+                      >Angle Limiter · 1/18000 · Vabc → VΔ [3×3] · Variable Delay · 6-Pulse AND Gates</span
                     >
                   </div>
                   <button type="button" class="sim-cap-zoom" title="Open Fullscreen Diagram">
-                    ⛶ Zoom
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                    Zoom
                   </button>
                 </div>
               </div>
@@ -6894,15 +6925,15 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: Alpha_Sat_90_180 &amp; Deg_to_DelaySec</span
+                        >Angle Limiter &amp; Delay Gain (1/18,000)</span
                       >
                       <span class="sim-val-pill"
                         >\(\text{Gain} = \frac{1}{18{,}000}\ (360^\circ \times 50\text{ Hz})\)</span
                       >
                     </div>
                     <p class="sim-step-desc">
-                      Clamps the input angle
-                      <strong><code class="mono">Alpha_deg</code></strong>
+                      Clamps the input firing angle
+                      <strong>\(\alpha\)</strong>
                       safely between <strong>\(90^\circ\) and \(180^\circ\)</strong>,
                       then multiplies it by <strong>\(\frac{1}{18{,}000}\)</strong>
                       to convert degrees into time delay <strong>\(t_d\)</strong>
@@ -6917,17 +6948,17 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: Vabc_to_Vdelta &amp; Var_Delay</span
+                        >Phase-to-Delta Matrix [3×3] &amp; Variable Delay</span
                       >
                       <span class="sim-val-pill">\(V_{abc} \to V_{AB},\, V_{BC},\, V_{CA}\)</span>
                     </div>
                     <p class="sim-step-desc">
                       Multiplies
-                      <strong><code class="mono">Vabc_meas</code></strong> by a
+                      <strong>\(V_{abc}\)</strong> by a
                       <strong>\(3 \times 3\) matrix</strong> to obtain the delta
                       line-to-line voltages (\(V_{AB},\, V_{BC},\, V_{CA}\)),
-                      then feeds them into
-                      <strong><code class="mono">Var_Delay</code></strong> which
+                      then feeds them into the
+                      <strong>Variable Transport Delay</strong> which
                       shifts the voltage sine wave by the time delay
                       <strong>\(t_d\)</strong>.
                     </p>
@@ -6939,7 +6970,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: &gt; 0, &lt; 0 &amp; Logical AND</span
+                        >Comparators (&gt; 0, &lt; 0) &amp; Logical AND</span
                       >
                       <span class="sim-val-pill"
                         >Pos: \([\alpha,\, 180^\circ]\) · Neg: \([180^\circ + \alpha,\, 360^\circ]\)</span
@@ -6964,7 +6995,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Blocks: double · Demux · Goto Tags</span
+                        >Data Type · Demux · 6 Gate Outputs</span
                       >
                       <span class="sim-val-pill"
                         >\(G_{AB,p},\, G_{BC,p},\, G_{CA,p}\) &amp; \(G_{AB,n},\, G_{BC,n},\, G_{CA,n}\)</span
@@ -6982,7 +7013,8 @@
 
                 <div class="sim-pager-foot">
                   <button class="sim-pager-nav sim-prev-step">
-                    ‹ Prev Step
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+                    <span>Prev Step</span>
                   </button>
                   <div class="sim-pager-dots">
                     <button
@@ -6994,7 +7026,8 @@
                     <button class="sim-pager-dot" aria-label="Step 4"></button>
                   </div>
                   <button class="sim-pager-nav sim-next-step">
-                    Next Step ›
+                    <span>Next Step</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                   </button>
                 </div>
               </div>
@@ -7029,7 +7062,7 @@
               </h2>
             </div>
             <div class="sim-breadcrumb">
-              <button class="sim-bc-btn is-full" data-goto="30">⊞ Full</button>
+              <button class="sim-bc-btn is-full" data-goto="30"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>Full</button>
               <span class="sim-bc-sep" aria-hidden="true"></span>
               <button class="sim-bc-btn" style="--bc-c: var(--cap)" data-goto="31"><i class="sim-bc-dot"></i>Area 1</button>
               <span class="sim-bc-arrow">›</span>
@@ -7057,7 +7090,7 @@
                   data-subsys-target="img-area7"
                   data-cap-target="cap-area7"
                   data-src="assets/svc_sim/fig_ch3_area7.png"
-                  data-cap="TCR_Waveforms_Scope (80 ms) · Grid_PhaseA_Signals (×10) · System_Performance_Scope (1.2 s)"
+                  data-cap="TCR Waveforms Scope (80 ms) · Grid Phase-A Signals (×10) · System Performance Scope (1.2 s)"
                 >
                   Area 7 Overview
                 </button>
@@ -7066,9 +7099,9 @@
                   data-subsys-target="img-area7"
                   data-cap-target="cap-area7"
                   data-src="assets/svc_sim/fig_ch3_grid_phasea_combined.png"
-                  data-cap="Inside Grid_PhaseA_Signals · Extracting Va &amp; Scaling 10×Ia for Zero-Crossing Alignment"
+                  data-cap="Inside Grid Phase-A Signals · Extracting Va &amp; Scaling 10×Ia for Zero-Crossing Alignment"
                 >
-                  Inside Grid_PhaseA_Signals (×10)
+                  Inside Grid Phase-A Signals (×10)
                 </button>
               </div>
               <div class="sim-area-frame">
@@ -7081,11 +7114,12 @@
                   <div class="sim-cap-main">
                     <span class="sim-cap-badge"><i class="sim-cap-dot"></i>Area 07</span>
                     <span id="cap-area7" class="sim-cap-text"
-                      >TCR_Waveforms_Scope (80 ms) · Grid_PhaseA_Signals (×10) · System_Performance_Scope (1.2 s)</span
+                      >TCR Waveforms Scope (80 ms) · Grid Phase-A Signals (×10) · System Performance Scope (1.2 s)</span
                     >
                   </div>
                   <button type="button" class="sim-cap-zoom" title="Open Fullscreen Diagram">
-                    ⛶ Zoom
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                    Zoom
                   </button>
                 </div>
               </div>
@@ -7109,7 +7143,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Block: TCR_Waveforms_Scope</span
+                        >TCR Waveforms Scope (4 Channels)</span
                       >
                       <span class="sim-val-pill"
                         >\(80\text{ ms}\) Window (4 AC Cycles)</span
@@ -7128,11 +7162,11 @@
 
                   <div class="sim-step-pane">
                     <div class="sim-step-title">
-                      Step 2 — Inside Grid_PhaseA_Signals (Why \(\times 10\)?)
+                      Step 2 — Inside Grid Phase-A Signals (Why \(\times 10\)?)
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Subsystem: Grid_PhaseA_Signals &amp; Scale_Ia_x10</span
+                        >Grid Phase-A Signals &amp; Current Gain (×10)</span
                       >
                       <span class="sim-val-pill"
                         >\(V_a = 326.6\text{ V}_{\text{pk}}\) · \(I_a = 12.76\text{ A}_{\text{pk}} \to 127.6\)</span
@@ -7142,7 +7176,7 @@
                       Extracts Phase-A voltage (\(326.6\text{ V}_{\text{pk}}\)) and
                       current (\(12.76\text{ A}_{\text{pk}}\)), then multiplies
                       \(I_a\) by a positive constant <strong>\(10\)</strong>
-                      (<code class="mono">Scale_Ia_x10</code>) so both waveforms
+                      (<strong>×10 Gain</strong>) so both waveforms
                       share comparable height for clear visual zero-crossing
                       comparison with <strong>zero phase shift</strong>.
                     </p>
@@ -7154,7 +7188,7 @@
                     </div>
                     <div class="sim-step-badges">
                       <span class="sim-blk-pill"
-                        >Block: System_Performance_Scope</span
+                        >System Performance Scope (3 Channels)</span
                       >
                       <span class="sim-val-pill"
                         >3 Channels · Macro Window \(= 1.2\text{ s}\) (60 Cycles)</span
@@ -7174,7 +7208,8 @@
 
                 <div class="sim-pager-foot">
                   <button class="sim-pager-nav sim-prev-step">
-                    ‹ Prev Step
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+                    <span>Prev Step</span>
                   </button>
                   <div class="sim-pager-dots">
                     <button
@@ -7185,7 +7220,8 @@
                     <button class="sim-pager-dot" aria-label="Step 3"></button>
                   </div>
                   <button class="sim-pager-nav sim-next-step">
-                    Next Step ›
+                    <span>Next Step</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                   </button>
                 </div>
               </div>
@@ -7259,7 +7295,7 @@
                   data-subsys-target="img-results"
                   data-cap-target="cap-results"
                   data-src="assets/svc_sim/fig_ch3_tcr_waveforms.png"
-                  data-cap="4-Ch TCR Scope (80 ms) — V_AB (±565.7 V), Gate Pulses, I_TCR vs. I_Cap & Va/10·Ia"
+                  data-cap="4-Ch TCR Scope (80 ms) — VAB (±565.7 V), Gate Pulses, TCR vs. Cap Current &amp; Va / 10·Ia"
                 >
                   4-Ch AC Scope
                 </button>
@@ -7279,12 +7315,18 @@
                   src="assets/svc_sim/fig_ch3_before_after.png"
                   alt="MATLAB Before vs After FC-TCR Compensation"
                 />
-                <div class="sim-caption">
-                  <span id="cap-results"
-                    >MATLAB Results — Before vs. After Compensation (Q, PF &amp;
-                    Phase-A Alignment)</span
-                  >
-                  <span style="color: var(--ok)">Click to Zoom</span>
+                <div class="sim-area-cap" style="--cap-c: var(--ok)">
+                  <div class="sim-cap-main">
+                    <span class="sim-cap-badge"><i class="sim-cap-dot"></i>Results</span>
+                    <span id="cap-results" class="sim-cap-text"
+                      >MATLAB Results — Before vs. After Compensation (Q, PF &amp;
+                      Phase-A Alignment)</span
+                    >
+                  </div>
+                  <button type="button" class="sim-cap-zoom" title="Open Fullscreen Diagram">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                    Zoom
+                  </button>
                 </div>
               </div>
             </div>
@@ -7447,7 +7489,7 @@
                     400 V / 50 Hz Closed-Loop Analytical Agreement
                   </div>
                 </div>
-                <span class="verif-ok">✓ 14 / 14 Verified</span>
+                <span class="verif-ok">✓ 8 / 8 Verified (Ch. 3)</span>
               </div>
 
               <table class="verif-table">
@@ -7582,7 +7624,7 @@
     <!-- Non-Overlapping Top-Left Slide Counter -->
     <div id="hud-left">
       <span id="slide-counter" title="Click or press G for Slide Overview"
-        >Page 1 / 45</span
+        >Page 1 / 44</span
       >
     </div>
 

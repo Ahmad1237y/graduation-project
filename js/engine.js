@@ -115,32 +115,46 @@
     requestAnimationFrame(() => triggerEnter(startIdx));
   }
 
-  /** Prevent orphan opening parentheses before inline KaTeX formulas across the entire deck */
+  /** Prevent orphan opening/closing parentheses adjacent to inline KaTeX formulas */
   function glueMathParens(root) {
     if (!root || !root.querySelectorAll) return;
     root.querySelectorAll(".katex").forEach((kEl) => {
+      if (kEl.closest(".katex-display")) return;
+      // KaTeX auto-render wraps <span class="katex"> inside an anonymous wrapper <span>
+      let target = kEl;
       if (
-        kEl.closest(".katex-display") ||
-        kEl.parentElement?.classList.contains("nowrap")
-      )
-        return;
-      const prev = kEl.previousSibling;
-      const next = kEl.nextSibling;
+        kEl.parentElement &&
+        kEl.parentElement.tagName === "SPAN" &&
+        !kEl.parentElement.className &&
+        kEl.parentElement.childNodes.length === 1
+      ) {
+        target = kEl.parentElement;
+      }
+      if (target.parentElement?.classList.contains("nowrap")) return;
+      const prev = target.previousSibling;
+      const next = target.nextSibling;
       const hasOpen =
         prev && prev.nodeType === 3 && /\(\s*$/.test(prev.nodeValue);
-      if (!hasOpen) return;
-      const openMatch = prev.nodeValue.match(/(\(\s*)$/);
-      if (!openMatch) return;
-      prev.nodeValue = prev.nodeValue.slice(0, -openMatch[1].length);
+      const hasClose =
+        next && next.nodeType === 3 && /^\s*\)/.test(next.nodeValue);
+      if (!hasOpen && !hasClose) return;
       const wrap = document.createElement("span");
       wrap.className = "nowrap";
-      kEl.parentNode.insertBefore(wrap, kEl);
-      wrap.appendChild(document.createTextNode("("));
-      wrap.appendChild(kEl);
-      if (next && next.nodeType === 3 && /^\s*\)/.test(next.nodeValue)) {
+      target.parentNode.insertBefore(wrap, target);
+      if (hasOpen) {
+        const openMatch = prev.nodeValue.match(/(\(\s*)$/);
+        if (openMatch) {
+          prev.nodeValue = prev.nodeValue.slice(0, -openMatch[1].length);
+          wrap.appendChild(document.createTextNode("("));
+        }
+      }
+      wrap.appendChild(target);
+      if (hasClose) {
         const closeMatch = next.nodeValue.match(/^(\s*\))/);
-        next.nodeValue = next.nodeValue.slice(closeMatch[1].length);
-        wrap.appendChild(document.createTextNode(")"));
+        if (closeMatch) {
+          next.nodeValue = next.nodeValue.slice(closeMatch[1].length);
+          wrap.appendChild(document.createTextNode(")"));
+        }
       }
     });
   }
@@ -159,15 +173,11 @@
   }
   window.renderSlideMath = renderSlideMath;
 
-  function renderMath() {
+  function renderMath(attempt = 0) {
     if (typeof window.renderMathInElement === "function") {
       renderSlideMath(document.body);
-    } else {
-      setTimeout(() => {
-        if (typeof window.renderMathInElement === "function") {
-          renderSlideMath(document.body);
-        }
-      }, 400);
+    } else if (attempt < 20) {
+      setTimeout(() => renderMath(attempt + 1), 150);
     }
   }
 
@@ -381,7 +391,7 @@
 
   function getSlideBadge(slideEl, index) {
     if (index === 0) return { label: "Cover", kind: "accent" };
-    if (index === 1) return { label: "10 Members", kind: "muted" };
+    if (index === 1) return { label: "9 Members", kind: "muted" };
     if (index === 2) return { label: "Roadmap", kind: "accent" };
     if (slideEl.classList.contains("thankyou"))
       return { label: "Q&A", kind: "accent" };
@@ -409,7 +419,7 @@
     if (slideEl.querySelector("#widget-sim-switchboard"))
       return { label: "Switchboard", kind: "live" };
     if (slideEl.querySelector("#widget-fft-trap"))
-      return { label: "FFT · 14/14", kind: "live" };
+      return { label: "FFT · Verified", kind: "live" };
     if (slideEl.querySelector("#sim-studio, .area-hotspot"))
       return { label: "Model Map", kind: "sim" };
     if (
@@ -876,7 +886,7 @@
       document.querySelectorAll(".sim-cap-zoom").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          const frame = btn.closest(".sim-area-frame");
+          const frame = btn.closest(".sim-area-frame, .sim-frame");
           const img = frame ? frame.querySelector("img") : null;
           if (img && img.style.display !== "none") openLB(img.src);
         });

@@ -293,7 +293,7 @@
       '        <button class="w-pill" data-cam="xfmr">1 MVA Xfmr</button>' +
       '        <button class="w-pill" data-cam="cap">Δ Cap Bank</button>' +
       '        <button class="w-pill" data-cam="tcr">Δ TCR &amp; Valves</button>' +
-      '        <button class="w-pill" data-cam="motor">20 HP Motor</button>' +
+      '        <button class="w-pill" data-cam="motor">20 HP Motor + RL</button>' +
       '        <button class="w-pill" data-cam="scada">PI Cabinet</button>' +
       "      </div>" +
       '      <div style="display:flex;gap:6px;align-items:center;pointer-events:auto;">' +
@@ -379,7 +379,7 @@
     fillLight.position.set(-14, 9, -8);
     scene.add(fillLight);
 
-    const tcrPointLight = new THREE.PointLight(0xfbbf24, 1.5, 9);
+    const tcrPointLight = new THREE.PointLight(0xff5a00, 1.5, 11);
     tcrPointLight.position.set(1.6, 2.0, 2.8);
     scene.add(tcrPointLight);
 
@@ -475,21 +475,30 @@
       roughness: 0.28,
       metalness: 0.62,
     });
+    const tcrCoilMat = new THREE.MeshStandardMaterial({
+      color: 0xd97706,
+      roughness: 0.22,
+      metalness: 0.86,
+      emissive: 0xff4d00,
+      emissiveIntensity: 0.05,
+    });
     const coilFluxMat = new THREE.MeshStandardMaterial({
-      color: 0xf59e0b,
-      roughness: 0.25,
-      metalness: 0.2,
-      emissive: 0xf59e0b,
-      emissiveIntensity: 0.55,
+      color: 0xff6a00,
+      roughness: 0.2,
+      metalness: 0.1,
+      emissive: 0xff5500,
+      emissiveIntensity: 0.4,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.45,
     });
     const valveShieldMat = new THREE.MeshPhysicalMaterial({
       color: 0xf8fafc,
       roughness: 0.08,
       metalness: 0.05,
+      emissive: 0xff5a00,
+      emissiveIntensity: 0.05,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.38,
       clearcoat: 1.0,
     });
     const beaconMat = new THREE.MeshStandardMaterial({
@@ -836,6 +845,26 @@
     tcrSkid.position.y = 0.12;
     tcrGroup.add(tcrSkid);
 
+    // Live Front TCR Conduction Meter LED Bar (scales width & fiery glow directly with k(α))
+    const tcrLedTrack = new THREE.Mesh(
+      new THREE.BoxGeometry(4.1, 0.075, 0.05),
+      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 }),
+    );
+    tcrLedTrack.position.set(0, 0.14, 1.28);
+    tcrGroup.add(tcrLedTrack);
+    const tcrLedMat = new THREE.MeshStandardMaterial({
+      color: 0xff6a00,
+      emissive: 0xff4d00,
+      emissiveIntensity: 1.4,
+      roughness: 0.2,
+    });
+    const tcrLedBar = new THREE.Mesh(
+      new THREE.BoxGeometry(4.06, 0.085, 0.065),
+      tcrLedMat,
+    );
+    tcrLedBar.position.set(0, 0.14, 1.295);
+    tcrGroup.add(tcrLedBar);
+
     function buildHelixGeo(radius, height, turns, tubeR) {
       const pts = [];
       const steps = turns * 20;
@@ -861,6 +890,9 @@
     const outerHelix = buildHelixGeo(0.45, 1.38, 8, 0.044);
 
     const valveWafers = [];
+    const tcrHalos = [];
+    const tcrBaseRings = [];
+    const valveBeacons = [];
     [-1.48, 0, 1.48].forEach((tx) => {
       // 3 Porcelain Standoff Insulators lifting each air-core TCR reactor
       for (let k = 0; k < 3; k++) {
@@ -882,28 +914,59 @@
         clamp.position.set(tx, sy, 0.56);
         tcrGroup.add(clamp);
       });
-      // Helical Wound Brushed-Copper Air-Core Coil
-      const coil = new THREE.Mesh(outerHelix, brushedCopper);
+      // Helical Wound Brushed-Copper Air-Core Coil (warms up emissively at heavy conduction)
+      const coil = new THREE.Mesh(outerHelix, tcrCoilMat);
       coil.position.set(tx, 0.6, 0.56);
       coil.castShadow = true;
       tcrGroup.add(coil);
 
-      // Luminous Inner Magnetic Flux Core (scales glow with k(α))
+      // Luminous Inner Magnetic Flux Core (scales glow dramatically with k(α))
       const fluxCore = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.26, 0.26, 1.28, 16),
+        new THREE.CylinderGeometry(0.32, 0.32, 1.32, 18),
         coilFluxMat,
       );
-      fluxCore.position.set(tx, 1.26, 0.56);
+      fluxCore.position.set(tx, 1.28, 0.56);
       tcrGroup.add(fluxCore);
+
+      // Outer Translucent Fiery Energy Halo Sleeve around each TCR Coil (unmistakable in Light Mode!)
+      const coilHalo = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.56, 0.56, 1.42, 24, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: 0xff5a00,
+          transparent: true,
+          opacity: 0.05,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        }),
+      );
+      coilHalo.position.set(tx, 1.29, 0.56);
+      tcrGroup.add(coilHalo);
+      tcrHalos.push(coilHalo);
+
+      // Luminous Conduction Base Ring on the dark TCR skid under each reactor
+      const baseRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.46, 0.65, 32),
+        new THREE.MeshBasicMaterial({
+          color: 0xff5a00,
+          transparent: true,
+          opacity: 0.12,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        }),
+      );
+      baseRing.rotation.x = -Math.PI / 2;
+      baseRing.position.set(tx, 0.252, 0.56);
+      tcrGroup.add(baseRing);
+      tcrBaseRings.push(baseRing);
 
       // Anti-Parallel Thyristor Valve Stack behind coil (Aluminum heatsinks + glass housing)
       const vTower = new THREE.Group();
       vTower.position.set(tx, 0.24, -0.62);
       const vHousing = new THREE.Mesh(
-        new THREE.BoxGeometry(0.82, 1.85, 0.64),
+        new THREE.BoxGeometry(0.84, 1.9, 0.66),
         valveShieldMat,
       );
-      vHousing.position.y = 0.94;
+      vHousing.position.y = 0.96;
       vTower.add(vHousing);
       // Stacked anodized heatsink plates
       for (let p = 0; p < 5; p++) {
@@ -914,19 +977,33 @@
         hs.position.y = 0.32 + p * 0.32;
         vTower.add(hs);
       }
-      // Glowing Thyristor Silicon Puck Core (pulses with firing angle α!)
+      // Glowing Thyristor Silicon Puck Core (pulses brightly with firing angle α!)
       const wafer = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.2, 0.2, 1.15, 14),
+        new THREE.CylinderGeometry(0.27, 0.27, 1.45, 16),
         new THREE.MeshStandardMaterial({
-          color: 0xfbbf24,
-          emissive: 0xf59e0b,
-          emissiveIntensity: 0.75,
-          roughness: 0.25,
+          color: 0xff7a00,
+          emissive: 0xff4500,
+          emissiveIntensity: 0.5,
+          roughness: 0.18,
         }),
       );
-      wafer.position.y = 0.96;
+      wafer.position.y = 0.98;
       vTower.add(wafer);
       valveWafers.push(wafer);
+
+      // Top Luminous Thyristor Firing Cap (clearly visible above coils from front Overview!)
+      const vBeacon = new THREE.Mesh(
+        new THREE.BoxGeometry(0.76, 0.18, 0.58),
+        new THREE.MeshStandardMaterial({
+          color: 0xff6a00,
+          emissive: 0xff3d00,
+          emissiveIntensity: 0.3,
+          roughness: 0.2,
+        }),
+      );
+      vBeacon.position.y = 1.98;
+      vTower.add(vBeacon);
+      valveBeacons.push(vBeacon);
       tcrGroup.add(vTower);
     });
     scene.add(tcrGroup);
@@ -1118,6 +1195,7 @@
       },
     ];
     let showLabels = true;
+    const pinByCam = {};
     const pinEls = CALLOUTS.map((c) => {
       const el = document.createElement("button");
       el.className = "t3d-pin";
@@ -1128,7 +1206,14 @@
         flyToPreset(c.cam);
       });
       pinsLayer.appendChild(el);
-      return { el, pos: c.pos };
+      const entry = {
+        el,
+        pos: c.pos,
+        titleEl: el.querySelector("strong"),
+        subEl: el.querySelector("em"),
+      };
+      pinByCam[c.cam] = entry;
+      return entry;
     });
 
     // ─── CAMERA ORBIT & SMOOTH FLY-TO PRESETS ───
@@ -1234,9 +1319,13 @@
     function updateTelemetryUI() {
       const k = kFactor(simState.alpha);
       const qLoad = simState.motorOn ? 13310 : 5000;
-      const pLoad = simState.motorOn ? 6252.2 : 4460.5;
+      let pLoad = simState.motorOn ? 6252.2 : 4460.5;
+      if (simState.mode === "uncomp") pLoad = 6187.8;
+      if (simState.mode === "cancel") pLoad = 4471.9;
       const qC = simState.capOn ? 16740 : 0;
-      const qTCR = 16740 * k;
+      let qTCR = 16740 * k;
+      if (simState.mode === "case1") qTCR = 3430;
+      if (simState.mode === "case2") qTCR = 11740;
       let qGrid = qLoad - qC + qTCR;
       if (simState.mode === "case1") qGrid = -4.3;
       if (simState.mode === "case2") qGrid = -3.34;
@@ -1263,14 +1352,85 @@
       alphaRead.textContent = simState.alpha.toFixed(1) + "°";
 
       // Live PBR hardware updates
+      motorPaintMat.color.setHex(simState.motorOn ? 0x1d4ed8 : 0x64748b);
       capCanMat.color.setHex(simState.capOn ? 0x0284c7 : 0x475569);
       capCanMat.emissiveIntensity = simState.capOn ? 0.22 : 0.0;
       capLedMat.color.setHex(simState.capOn ? 0x0ea5e9 : 0x334155);
       capLedMat.emissiveIntensity = simState.capOn ? 1.1 : 0.0;
 
-      coilFluxMat.emissiveIntensity = 0.06 + k * 1.65;
-      coilFluxMat.opacity = 0.22 + k * 0.68;
-      tcrPointLight.intensity = 0.2 + k * 2.2;
+      // Update ALL 5 floating 3D callout pins dynamically with live operating values
+      if (pinByCam.motor) {
+        pinByCam.motor.titleEl.textContent = simState.motorOn
+          ? "20 HP Motor + RL"
+          : "RL Load Only (Motor OFF)";
+        pinByCam.motor.subEl.textContent = simState.motorOn
+          ? "6.25 kW · +13.31 kVAR"
+          : "4.42 kW · +5.00 kVAR";
+      }
+      if (pinByCam.cap) {
+        pinByCam.cap.titleEl.textContent = simState.capOn
+          ? "Delta FC Bank (ON)"
+          : "Delta FC Bank (OFF)";
+        pinByCam.cap.subEl.textContent = simState.capOn
+          ? "3×111 µF · −16.74 kVAR"
+          : "Isolated · 0.00 kVAR";
+      }
+      if (pinByCam.tcr) {
+        pinByCam.tcr.titleEl.textContent =
+          k > 0.01 ? "Delta TCR & Valves" : "Delta TCR (OFF)";
+        pinByCam.tcr.subEl.textContent =
+          k > 0.01
+            ? `+${(qTCR / 1000).toFixed(2)} kVAR · α = ${simState.alpha.toFixed(1)}°`
+            : "0.00 kVAR · α = 180.0°";
+      }
+      if (pinByCam.xfmr) {
+        pinByCam.xfmr.titleEl.textContent = simState.overloaded
+          ? "1 MVA Xfmr (High Q)"
+          : "1 MVA Transformer";
+        pinByCam.xfmr.subEl.textContent = `11 kV / 400 V · I_L = ${IL.toFixed(2)} A`;
+      }
+      if (pinByCam.scada) {
+        if (simState.mode === "uncomp") {
+          pinByCam.scada.titleEl.textContent = "PI SCADA (SVC OFF)";
+          pinByCam.scada.subEl.textContent = "Bypassed · α = 180.0°";
+        } else if (simState.mode === "cancel" || simState.mode === "custom") {
+          pinByCam.scada.titleEl.textContent = "PI SCADA (Manual α)";
+          pinByCam.scada.subEl.textContent = `Manual · α = ${simState.alpha.toFixed(1)}°`;
+        } else {
+          pinByCam.scada.titleEl.textContent = "PI SCADA (Auto PI)";
+          pinByCam.scada.subEl.textContent = `Q_ref = 0 · α = ${simState.alpha.toFixed(1)}°`;
+        }
+      }
+
+      const kPow = Math.pow(k, 1.35);
+      // Shift color temperature from calm amber (low k) -> vivid fiery orange-red (high k: Case 2 / α=90°)
+      const tcrGlowColor = new THREE.Color().setHSL(
+        0.105 - k * 0.068,
+        0.98,
+        0.52 - k * 0.04,
+      );
+      tcrCoilMat.emissive.copy(tcrGlowColor);
+      tcrCoilMat.emissiveIntensity = k > 0.01 ? 0.02 + kPow * 0.82 : 0.0;
+
+      coilFluxMat.color.copy(tcrGlowColor);
+      coilFluxMat.emissive.copy(tcrGlowColor);
+      coilFluxMat.emissiveIntensity = k > 0.01 ? 0.12 + kPow * 3.2 : 0.0;
+      coilFluxMat.opacity = k > 0.01 ? 0.14 + kPow * 0.82 : 0.04;
+
+      valveShieldMat.emissive.copy(tcrGlowColor);
+      valveShieldMat.emissiveIntensity = k > 0.01 ? 0.02 + kPow * 1.15 : 0.0;
+      valveShieldMat.opacity = 0.30 + kPow * 0.26;
+
+      tcrPointLight.color.copy(tcrGlowColor);
+      tcrPointLight.intensity = k > 0.01 ? 0.15 + kPow * 4.8 : 0.0;
+
+      // Live Front TCR Conduction Meter LED Bar (20% in Case 1 -> 70% blazing in Case 2 -> 100% at α=90°)
+      tcrLedBar.visible = k > 0.01;
+      tcrLedBar.scale.x = Math.max(0.02, k);
+      tcrLedBar.position.x = -2.03 * (1 - Math.max(0.02, k));
+      tcrLedMat.color.copy(tcrGlowColor);
+      tcrLedMat.emissive.copy(tcrGlowColor);
+      tcrLedMat.emissiveIntensity = 0.35 + kPow * 2.6;
 
       simState.overloaded = Math.abs(qGrid) > 3500;
       xfmrTankMat.emissiveIntensity = simState.overloaded ? 0.35 : 0.0;
@@ -1399,6 +1559,7 @@
     let rafId = null;
     let t = 0;
     const projV = new THREE.Vector3();
+    const tmpTcrCol = new THREE.Color();
 
     function updatePins() {
       if (!showLabels) return;
@@ -1448,12 +1609,37 @@
       // Spin 20 HP Induction Motor Rotor
       if (simState.motorOn) rotorPivot.rotation.x += 0.22;
 
-      // Synchronized Thyristor Valve Firing Pulse Glow
+      // Synchronized Thyristor Valve & Coil Firing Pulse Glow (unmistakable jump from Case 1 -> Case 2!)
       const k = kFactor(simState.alpha);
+      const kPow = Math.pow(k, 1.35);
+      tmpTcrCol.setHSL(0.105 - k * 0.068, 0.98, 0.52 - k * 0.04);
       valveWafers.forEach((vw, idx) => {
-        const ph = 0.5 + 0.5 * Math.sin(t * 9.5 + idx * 2.09);
+        const ph = 0.5 + 0.5 * Math.sin(t * (7.5 + k * 5.0) + idx * 2.09);
+        vw.material.color.copy(tmpTcrCol);
+        vw.material.emissive.copy(tmpTcrCol);
         vw.material.emissiveIntensity =
-          k > 0.01 ? 0.28 + k * (0.65 + 0.65 * ph) : 0.03;
+          k > 0.01 ? 0.10 + kPow * (2.4 + 1.6 * ph) : 0.0;
+
+        if (valveBeacons[idx]) {
+          valveBeacons[idx].material.color.copy(tmpTcrCol);
+          valveBeacons[idx].material.emissive.copy(tmpTcrCol);
+          valveBeacons[idx].material.emissiveIntensity =
+            k > 0.01 ? 0.06 + kPow * (1.85 + 1.15 * ph) : 0.0;
+        }
+        if (tcrHalos[idx]) {
+          tcrHalos[idx].visible = k > 0.04;
+          tcrHalos[idx].material.color.copy(tmpTcrCol);
+          tcrHalos[idx].material.opacity = kPow * (0.28 + 0.22 * ph);
+          const hsc = 0.98 + kPow * (0.04 + 0.05 * ph);
+          tcrHalos[idx].scale.set(hsc, 1, hsc);
+        }
+        if (tcrBaseRings[idx]) {
+          tcrBaseRings[idx].visible = k > 0.02;
+          tcrBaseRings[idx].material.color.copy(tmpTcrCol);
+          tcrBaseRings[idx].material.opacity = 0.06 + kPow * (0.62 + 0.30 * ph);
+          const rsc = 0.94 + kPow * (0.08 + 0.09 * ph);
+          tcrBaseRings[idx].scale.set(rsc, rsc, 1);
+        }
       });
 
       // Thermal Warning Ring pulse when SVC OFF
