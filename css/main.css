@@ -923,13 +923,14 @@ code, .mono {
   background: rgba(255, 255, 255, 0.96);
 }
 .team-grid .elec-border > div {
-  min-height: 200px;
+  min-height: 224px;
+  padding: 16px 14px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  gap: 12px;
+  gap: 10px;
 }
 .team-card-top {
   width: 100%;
@@ -953,6 +954,26 @@ code, .mono {
   justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 4px 14px var(--role-glow);
+}
+.team-avatar.has-photo {
+  width: 96px;
+  height: 96px;
+  padding: 3px;
+  background: var(--surf);
+  border: 2.5px solid var(--p);
+  box-shadow: 0 8px 22px rgba(var(--p-rgb), 0.26);
+  overflow: hidden;
+}
+.team-avatar.has-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.team-card-wrap:hover .team-avatar.has-photo img {
+  transform: scale(1.06);
 }
 .team-name {
   font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
@@ -1458,6 +1479,79 @@ code, .mono {
 .presenter-chip:active,
 .presenter-chip.pulsing {
   animation: card-pulse 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.presenter-avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--surf);
+  border: 2.5px solid var(--p);
+  box-shadow: 0 8px 22px rgba(var(--p-rgb), 0.26);
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+.presenter-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.presenter-chip:hover .presenter-avatar img {
+  transform: scale(1.06);
+}
+
+/* Cover Slide — Supervisor Portrait Badge (Mirrors Top .inst-badge Symmetry) */
+.cover-sup-border {
+  border-radius: 999px !important;
+}
+.cover-sup-border > .cover-sup-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 30px 9px 11px;
+  border-radius: 999px;
+  text-align: left;
+}
+.cover-sup-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: var(--surf);
+  border: 2.5px solid var(--p);
+  box-shadow: 0 6px 18px rgba(var(--p-rgb), 0.28);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.cover-sup-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+.cover-sup-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+}
+.cover-sup-kicker {
+  margin-bottom: 0 !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+.cover-sup-name {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--s);
+  line-height: 1.15;
 }
 .speaker-name {
   font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
