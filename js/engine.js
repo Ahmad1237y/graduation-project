@@ -427,8 +427,8 @@
       return { label: "3D WebGL", kind: "live" };
     if (slideEl.querySelector("#widget-sim-switchboard"))
       return { label: "Switchboard", kind: "live" };
-    if (slideEl.querySelector("#widget-fft-trap"))
-      return { label: "FFT · Verified", kind: "live" };
+    if (slideEl.querySelector("#widget-fft-trap, .verif-wrap"))
+      return { label: "Verified", kind: "live" };
     if (slideEl.querySelector("#sim-studio, .area-hotspot"))
       return { label: "Model Map", kind: "sim" };
     if (slideEl.querySelector(".cad-factors-grid"))
@@ -954,7 +954,13 @@
             const capEl = document.getElementById(capId);
             if (capEl) capEl.textContent = cap;
           }
+          const infoPaneId = btn.getAttribute("data-info-pane");
           const slide = btn.closest(".slide");
+          if (slide && infoPaneId) {
+            slide.querySelectorAll(".res-info-pane").forEach((p) => {
+              p.classList.toggle("active", p.id === infoPaneId);
+            });
+          }
           if (slide) {
             slide
               .querySelectorAll(".card.subsys-highlight")

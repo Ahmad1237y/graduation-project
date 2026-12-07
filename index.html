@@ -6690,7 +6690,7 @@
                         >Low-Pass Filters: \(\text{LPF}_P\) &amp; \(\text{LPF}_Q\)</span
                       >
                       <span class="sim-val-pill"
-                        >\(G(s) = \frac{1}{0.02s+1}\) · \(\tau = 20\text{ ms}\) · \(97.35\%\) Rejection</span
+                        >\(\tau = 20\text{ ms}\) · \(97.35\%\) Ripple Rejection</span
                       >
                     </div>
                     <p class="sim-step-desc">
@@ -6753,10 +6753,6 @@
 
               <div class="math-box sim-area-eq">
                 <div class="sim-eq-line">
-                  \(G_{\text{LPF}}(s) = \dfrac{1}{0.02\,s+1}\quad (\text{97.35\%
-                  Ripple Rejected})\)
-                </div>
-                <div class="sim-eq-line sim-eq-sub">
                   \(\text{PF} = \dfrac{P}{\sqrt{P^2+Q^2}} = 1.0000\)
                 </div>
               </div>
@@ -7377,6 +7373,7 @@
                   class="subsys-btn active"
                   data-subsys-target="img-results"
                   data-cap-target="cap-results"
+                  data-info-pane="res-pane-1"
                   data-src="assets/svc_sim/fig_ch3_before_after.png"
                   data-cap="MATLAB Results — Before vs. After Compensation (Q, PF & Phase-A Alignment)"
                 >
@@ -7386,6 +7383,7 @@
                   class="subsys-btn"
                   data-subsys-target="img-results"
                   data-cap-target="cap-results"
+                  data-info-pane="res-pane-2"
                   data-src="assets/svc_sim/fig_ch3_tcr_waveforms.png"
                   data-cap="4-Ch TCR Scope (80 ms) — VAB (±565.7 V), Gate Pulses, TCR vs. Cap Current &amp; Va / 10·Ia"
                 >
@@ -7395,6 +7393,7 @@
                   class="subsys-btn"
                   data-subsys-target="img-results"
                   data-cap-target="cap-results"
+                  data-info-pane="res-pane-3"
                   data-src="assets/svc_sim/fig_ch3_pi_response.png"
                   data-cap="1.2 s PI Dynamic Trajectory — Motor Start, α Lock (130.09° / 103.80°) & t = 1.0 s Torque Step"
                 >
@@ -7423,89 +7422,156 @@
               </div>
             </div>
 
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                gap: 11px;
-                justify-content: space-between;
-              "
-            >
-              <div class="result-kpi-grid stagger">
-                <div class="result-kpi" style="--rk-clr: var(--ok)">
-                  <span class="result-kpi-lbl">Grid Power Factor</span>
-                  <span class="result-kpi-nums">0.4407 → 1.0000</span>
-                  <span class="result-kpi-delta"
-                    >Exact Unity PF · Zero Penalty</span
-                  >
+            <div class="res-info-host">
+              <!-- ================================================== -->
+              <!-- TAB 1 PANE: 4 KPIs + 3-ROW SCOPE TABLE             -->
+              <!-- ================================================== -->
+              <div class="res-info-pane active" id="res-pane-1">
+                <div class="result-kpi-grid">
+                  <div class="result-kpi" style="--rk-clr: var(--ok)">
+                    <span class="result-kpi-lbl">Grid Power Factor</span>
+                    <span class="result-kpi-nums">0.4407 → 1.0000</span>
+                    <span class="result-kpi-delta">Exact Unity PF · Zero Penalty</span>
+                  </div>
+                  <div class="result-kpi" style="--rk-clr: var(--cap)">
+                    <span class="result-kpi-lbl">Grid Reactive Power</span>
+                    <span class="result-kpi-nums">+12.61 k → −4.3 VAR</span>
+                    <span class="result-kpi-delta">99.97% Eliminated</span>
+                  </div>
+                  <div class="result-kpi" style="--rk-clr: var(--p)">
+                    <span class="result-kpi-lbl">Line Current (\(I_{\text{rms}}\))</span>
+                    <span class="result-kpi-nums">20.27 A → 9.02 A</span>
+                    <span class="result-kpi-delta">−55.48% Current &amp; kVA Drop</span>
+                  </div>
+                  <div class="result-kpi" style="--rk-clr: var(--svc)">
+                    <span class="result-kpi-lbl">Copper Losses (\(3 I^2 R\))</span>
+                    <span class="result-kpi-nums">100% → 19.82%</span>
+                    <span class="result-kpi-delta">−80.18% Loss Savings</span>
+                  </div>
                 </div>
-                <div class="result-kpi" style="--rk-clr: var(--cap)">
-                  <span class="result-kpi-lbl">Grid Reactive Power</span>
-                  <span class="result-kpi-nums">+12.61 k → −4.3 VAR</span>
-                  <span class="result-kpi-delta">99.97% Eliminated</span>
-                </div>
-                <div class="result-kpi" style="--rk-clr: var(--p)">
-                  <span class="result-kpi-lbl">Feeder Line Current</span>
-                  <span class="result-kpi-nums">20.27 A → 9.02 A</span>
-                  <span class="result-kpi-delta"
-                    >−55.48% Current &amp; kVA Drop</span
-                  >
-                </div>
-                <div class="result-kpi" style="--rk-clr: var(--svc)">
-                  <span class="result-kpi-lbl">Feeder Copper Losses</span>
-                  <span class="result-kpi-nums">100% → 19.82%</span>
-                  <span class="result-kpi-delta">−80.18% \(I^2 R\) Loss Savings</span>
+
+                <div class="res-table-card" style="--pane-accent: var(--p)">
+                  <div class="res-table-head">
+                    <span class="res-table-title">Waveforms (c &amp; d) — Exact Scope Values</span>
+                    <span class="res-table-chip">80 ms · 4 Cycles</span>
+                  </div>
+                  <table class="res-mini-tbl">
+                    <thead>
+                      <tr>
+                        <th>Quantity</th>
+                        <th>Before (Case 3A)</th>
+                        <th>After (Case 1)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Phase Voltage \(V_a\)</td>
+                        <td class="mono">230.9 V · ±326.6 V<sub>pk</sub></td>
+                        <td class="mono ok">230.9 V · ±326.6 V<sub>pk</sub></td>
+                      </tr>
+                      <tr>
+                        <td>Peak Current \(I_{\text{pk}}\)</td>
+                        <td class="mono bad">±28.67 A <small>(√2·20.27)</small></td>
+                        <td class="mono ok">±12.76 A <small>(√2·9.02)</small></td>
+                      </tr>
+                      <tr>
+                        <td>Scope Trace \(10\cdot I_{\text{pk}}\)</td>
+                        <td class="mono bad">±286.7 <small>(×10 Gain)</small></td>
+                        <td class="mono ok">±127.6 <small>(×10 Gain)</small></td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
 
-              <div
-                class="card"
-                style="
-                  border-top-color: var(--svc);
-                  padding: 13px 18px;
-                  gap: 6px;
-                "
-              >
-                <div class="card-head">
-                  <span class="num-badge amber">Q&amp;A</span>
-                  <strong
-                    >Why Does \(V_{AB}\) Reach \(\pm 565.7\text{ V}\) on the
-                    Scope?</strong
-                  >
+              <!-- ================================================== -->
+              <!-- TAB 2 PANE: FULL-HEIGHT 4-CH AC SCOPE CARDS        -->
+              <!-- ================================================== -->
+              <div class="res-info-pane" id="res-pane-2">
+                <div class="res-ch-card" style="--ch-c: #D97706">
+                  <div class="res-ch-top">
+                    <span class="res-ch-badge">Ch 1</span>
+                    <strong>Delta Voltage \(V_{AB}(t)\)</strong>
+                    <span class="res-ch-val">±565.7 V<sub>pk</sub></span>
+                  </div>
+                  <p class="res-ch-line">
+                    \(V_{AB,\text{rms}} = 400\text{ V} \implies V_{\text{pk}} = \sqrt{2}\times 400 = \mathbf{565.7\text{ V}}\) &nbsp;·&nbsp; Window: <strong>80 ms</strong> (4 cycles, \(T = 20\text{ ms}\)).
+                  </p>
                 </div>
-                <p style="font-size: 0.91rem; line-height: 1.46">
-                  \(400\text{ V}\) is the <strong>RMS</strong> line-to-line
-                  rating, whereas the oscilloscope plots instantaneous peak
-                  voltage:
-                </p>
-                <div class="qa-eq-pill">
-                  \(V_{AB,\text{pk}} = \sqrt{2}\times 400\text{ V} = 565.69\text{ V}\)
-                  <span style="opacity:0.45">|</span>
-                  \(V_{a,\text{pk}} = 326.6\text{ V}\)
+
+                <div class="res-ch-card" style="--ch-c: #EA580C">
+                  <div class="res-ch-top">
+                    <span class="res-ch-badge">Ch 2</span>
+                    <strong>Thyristor Gate Pulses (\(G_p, G_n\))</strong>
+                    <span class="res-ch-val">\(\alpha = 130.09^\circ\)</span>
+                  </div>
+                  <p class="res-ch-line">
+                    Positive SCR: <strong>130.1° → 180°</strong> &nbsp;|&nbsp; Negative SCR: <strong>310.1° → 360°</strong>.
+                  </p>
+                </div>
+
+                <div class="res-ch-card" style="--ch-c: #0284C7">
+                  <div class="res-ch-top">
+                    <span class="res-ch-badge">Ch 3</span>
+                    <strong>\(I_{\text{Cap}}\) vs. Chopped \(I_{\text{TCR}}\)</strong>
+                    <span class="res-ch-val">\(\sigma = 99.82^\circ\)</span>
+                  </div>
+                  <p class="res-ch-line">
+                    <strong>\(I_{\text{Cap}}\):</strong> \(13.95\text{ A}_{\text{rms}} \to \mathbf{\pm 19.73\text{ A}_{\text{pk}}}\) (\(+90^\circ\) Lead) &nbsp;·&nbsp; <strong>\(I_{\text{TCR}}\):</strong> Chopped (\(-90^\circ\) Lag; full cancel at \(\alpha = 90^\circ\)).
+                  </p>
+                </div>
+
+                <div class="res-ch-card" style="--ch-c: #059669">
+                  <div class="res-ch-top">
+                    <span class="res-ch-badge">Ch 4</span>
+                    <strong>Grid \(V_a\) &amp; Scaled \(10\cdot I_a\)</strong>
+                    <span class="res-ch-val">\(\varphi = 0^\circ\) · PF = 1</span>
+                  </div>
+                  <p class="res-ch-line">
+                    \(V_{a,\text{pk}} = \mathbf{\pm 326.6\text{ V}}\) &nbsp;|&nbsp; \(10\cdot I_{a,\text{pk}} = \mathbf{\pm 127.6}\) (\(I_{\text{pk}} = 12.76\text{ A},\; I_{\text{rms}} = 9.02\text{ A}\)).
+                  </p>
                 </div>
               </div>
 
-              <div
-                class="card"
-                style="
-                  border-top-color: var(--ok);
-                  padding: 12px 18px;
-                  gap: 4px;
-                "
-              >
-                <div class="card-head">
-                  <span class="num-badge ok">PI</span>
-                  <strong
-                    >Fast Anti-Windup Settling &amp; Disturbance
-                    Rejection</strong
-                  >
+              <!-- ================================================== -->
+              <!-- TAB 3 PANE: FULL-HEIGHT PI DYNAMICS (1.2 s) CARDS  -->
+              <!-- ================================================== -->
+              <div class="res-info-pane" id="res-pane-3">
+                <div class="res-ch-card" style="--ch-c: #2563EB">
+                  <div class="res-ch-top">
+                    <span class="res-ch-badge">Plot (a)</span>
+                    <strong>Active \(P_{\text{grid}}\) &amp; Reactive \(Q_{\text{grid}}\)</strong>
+                    <span class="res-ch-val">\(Q_{\text{grid}} \approx 0\text{ VAR}\)</span>
+                  </div>
+                  <p class="res-ch-line">
+                    <strong>Case 1 (Motor ON):</strong> \(P = \mathbf{6.25\text{ kW}},\; Q = \mathbf{-4.3\text{ VAR}}\)<br />
+                    <strong>Case 2 (Motor OFF):</strong> \(P = \mathbf{4.46\text{ kW}},\; Q = \mathbf{-3.3\text{ VAR}}\)
+                  </p>
                 </div>
-                <p style="font-size: 0.9rem; line-height: 1.42">
-                  Locks \(\text{PF} = 1.0000\) within \(&lt; 0.20\text{ s}\)
-                  after motor DOL start and rejects the \(9.2\text{
-                  N}\cdot\text{m}\) torque step at \(t = 1.0\text{ s}\) within
-                  \(2\text{ cycles}\) (\(40\text{ ms}\)).
-                </p>
+
+                <div class="res-ch-card" style="--ch-c: #D97706">
+                  <div class="res-ch-top">
+                    <span class="res-ch-badge">Plot (b)</span>
+                    <strong>PI Firing Angle \(\alpha(t)\)</strong>
+                    <span class="res-ch-val">130.09° / 103.80°</span>
+                  </div>
+                  <p class="res-ch-line">
+                    <strong>Case 1:</strong> \(\alpha \to \mathbf{130.09^\circ}\) (absorbs \(+3.43\text{ kVAR}\))<br />
+                    <strong>Case 2:</strong> \(\alpha \to \mathbf{103.80^\circ}\) (absorbs \(+11.74\text{ kVAR}\))
+                  </p>
+                </div>
+
+                <div class="res-ch-card" style="--ch-c: #059669">
+                  <div class="res-ch-top">
+                    <span class="res-ch-badge">Plot (c)</span>
+                    <strong>Power Factor Settling Time</strong>
+                    <span class="res-ch-val">&lt; 0.20 s · ≈ 0.11 s</span>
+                  </div>
+                  <p class="res-ch-line">
+                    <strong>Case 1 (Motor ON):</strong> Locks \(\text{PF} = \mathbf{1.0000}\) in <strong>\(&lt; 0.20\text{ s}\)</strong>.<br />
+                    <strong>Case 2 (Motor OFF):</strong> Locks \(\text{PF} = \mathbf{1.0000}\) in <strong>\(\approx 0.11\text{ s}\)</strong>.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -7539,112 +7605,108 @@
       </section>
 
       <!-- ============================================================ -->
-      <!-- PAGE 50 (slide-49) — FFT Spectrum & Theory Verification      -->
+      <!-- PAGE 43 (slide-42) — Theory vs. MATLAB Verification          -->
       <!-- ============================================================ -->
       <section class="slide" id="slide-42">
-        <div class="slide-inner" style="gap: 12px">
+        <div class="slide-inner" style="gap: 14px">
           <div>
             <div class="slide-kicker text-stat">
-              Harmonics &amp; Analytical Validation (Book Sections 3.14 – 3.15)
-              · Case 1 (\(\alpha = 130.09^\circ\))
+              Analytical Validation (Book Ch. 2 vs. Ch. 3) · 400 V / 50 Hz Closed-Loop FC-TCR SVC
             </div>
             <h2 class="slide-title">
-              Harmonic FFT Spectrum, \(\Delta\)-Trap &amp; Theory Verification
+              Theory vs. MATLAB Verification
             </h2>
           </div>
-          <div class="two-col" style="align-items: stretch">
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                gap: 10px;
-              "
-            >
-              <div id="widget-fft-trap" class="widget" data-max-h="255"></div>
-              <div class="math-box" style="padding: 10px 14px; margin-top: 0">
-                <div>
-                  $$i_{a,\text{line}} = i_{AB} - i_{CA} \implies
-                  I_{3,\text{line}} = I_{9,\text{line}} = I_{15,\text{line}} =
-                  0.00\%$$
+
+          <div class="verif-wrap verif-full">
+            <div class="verif-head">
+              <div>
+                <div class="verif-title">
+                  Theory (Ch. 2) vs. MATLAB / Simulink (Ch. 3)
+                </div>
+                <div class="verif-sub">
+                  Full-System Analytical Agreement Across Sizing, Firing Angles, Current Drop &amp; Harmonics
                 </div>
               </div>
+              <span class="verif-ok">✓ 9 / 9 Verified (Ch. 3)</span>
             </div>
 
-            <div class="verif-wrap">
-              <div class="verif-head">
-                <div>
-                  <div class="verif-title">
-                    Theory (Ch. 2) vs. MATLAB (Ch. 3)
-                  </div>
-                  <div class="verif-sub">
-                    400 V / 50 Hz Closed-Loop Analytical Agreement
-                  </div>
-                </div>
-                <span class="verif-ok">✓ 8 / 8 Verified (Ch. 3)</span>
-              </div>
-
-              <table class="verif-table">
-                <thead>
-                  <tr>
-                    <th>Parameter</th>
-                    <th class="num-h">Theory</th>
-                    <th class="num-h">MATLAB</th>
-                    <th class="num-h">Match</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="v-param">FC &amp; Max TCR Rating</td>
-                    <td class="num v-th">16.74 kVAR</td>
-                    <td class="num v-sim">16.74 kVAR</td>
-                    <td class="num v-match">✓ Exact</td>
-                  </tr>
-                  <tr>
-                    <td class="v-param">LPF 300 Hz Rejection</td>
-                    <td class="num v-th">97.35%</td>
-                    <td class="num v-sim">97.35%</td>
-                    <td class="num v-match">✓ Exact</td>
-                  </tr>
-                  <tr>
-                    <td class="v-param">Full-Load Firing \(\alpha_1\)</td>
-                    <td class="num v-th">130.10°</td>
-                    <td class="num v-sim">130.09°</td>
-                    <td class="num v-match">✓ 0.01°</td>
-                  </tr>
-                  <tr>
-                    <td class="v-param">Light-Load Firing \(\alpha_2\)</td>
-                    <td class="num v-th">103.75°</td>
-                    <td class="num v-sim">103.80°</td>
-                    <td class="num v-match">✓ 0.05°</td>
-                  </tr>
-                  <tr>
-                    <td class="v-param">Compensated Grid \(Q\)</td>
-                    <td class="num v-th">0.00 VAR</td>
-                    <td class="num v-sim">−4.3 VAR</td>
-                    <td class="num v-match">✓ &lt;0.03%</td>
-                  </tr>
-                  <tr>
-                    <td class="v-param">Compensated Grid PF</td>
-                    <td class="num v-th">1.0000</td>
-                    <td class="num v-sim">1.0000</td>
-                    <td class="num v-match">✓ Unity</td>
-                  </tr>
-                  <tr>
-                    <td class="v-param">Case 4B Fixed-Cap PF</td>
-                    <td class="num v-th">0.3524 Lead</td>
-                    <td class="num v-sim">0.3508 Lead</td>
-                    <td class="num v-match">✓ 0.45%</td>
-                  </tr>
-                  <tr>
-                    <td class="v-param">Triplens (3rd, 9th, 15th)</td>
-                    <td class="num v-th">0.00%</td>
-                    <td class="num v-sim">0.00%</td>
-                    <td class="num v-match">✓ Trapped</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <table class="verif-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th class="num-h">Theory</th>
+                  <th class="num-h">MATLAB</th>
+                  <th class="num-h">Match</th>
+                  <th class="v-note-h">Engineering Significance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="v-param">FC &amp; Max TCR Rating</td>
+                  <td class="num v-th">16.74 kVAR</td>
+                  <td class="num v-sim">16.74 kVAR</td>
+                  <td class="num v-match">✓ Exact</td>
+                  <td class="v-note">Matched \(X_L = X_C = 28.68\ \Omega\)</td>
+                </tr>
+                <tr>
+                  <td class="v-param">Full-Load Firing \(\alpha_1\)</td>
+                  <td class="num v-th">130.10°</td>
+                  <td class="num v-sim">130.09°</td>
+                  <td class="num v-match">✓ 0.01°</td>
+                  <td class="v-note">Case 1 · Motor ON (Auto PI)</td>
+                </tr>
+                <tr>
+                  <td class="v-param">Light-Load Firing \(\alpha_2\)</td>
+                  <td class="num v-th">103.75°</td>
+                  <td class="num v-sim">103.80°</td>
+                  <td class="num v-match">✓ 0.05°</td>
+                  <td class="v-note">Case 2 · Motor OFF (Auto PI)</td>
+                </tr>
+                <tr>
+                  <td class="v-param">Compensated Grid \(Q\)</td>
+                  <td class="num v-th">0.00 VAR</td>
+                  <td class="num v-sim">−4.3 VAR</td>
+                  <td class="num v-match">✓ &lt;0.03%</td>
+                  <td class="v-note">99.97% reactive power eliminated</td>
+                </tr>
+                <tr>
+                  <td class="v-param">Compensated Grid PF</td>
+                  <td class="num v-th">1.0000</td>
+                  <td class="num v-sim">1.0000</td>
+                  <td class="num v-match">✓ Unity</td>
+                  <td class="v-note">Zero utility penalty (\(\ge 0.92\))</td>
+                </tr>
+                <tr>
+                  <td class="v-param">Feeder Line Current (\(I_{\text{rms}}\))</td>
+                  <td class="num v-th">20.27 → 9.02 A</td>
+                  <td class="num v-sim">20.27 → 9.02 A</td>
+                  <td class="num v-match">✓ −55.5%</td>
+                  <td class="v-note">Over half of feeder current removed</td>
+                </tr>
+                <tr>
+                  <td class="v-param">Copper Losses (\(3 I^2 R\))</td>
+                  <td class="num v-th">100% → 19.8%</td>
+                  <td class="num v-sim">100% → 19.82%</td>
+                  <td class="num v-match">✓ −80.2%</td>
+                  <td class="v-note">Major cable heating reduction</td>
+                </tr>
+                <tr>
+                  <td class="v-param">Case 4B Fixed-Cap PF</td>
+                  <td class="num v-th">0.3524 Lead</td>
+                  <td class="num v-sim">0.3508 Lead</td>
+                  <td class="num v-match">✓ 0.45%</td>
+                  <td class="v-note">Fixed capacitor alone fails at light load</td>
+                </tr>
+                <tr>
+                  <td class="v-param">Even &amp; Triplen Harmonics</td>
+                  <td class="num v-th">0.00%</td>
+                  <td class="num v-sim">0.00%</td>
+                  <td class="num v-match">✓ Eliminated</td>
+                  <td class="v-note">Even cancelled · 3rd, 9th, 15th trapped in \(\Delta\)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -7667,7 +7729,7 @@
             Industrial AutoCAD Distribution Design
           </h2>
           <p class="slide-subtitle">
-            160 kVA Factory Main Distribution Board (MDB) — Single-Line Diagrams
+            115 kVA Factory Main Distribution Board (MDB) — Single-Line Diagrams
             &amp; Power Factor Impact
           </p>
           <div class="presented-by-label">Presented By</div>
@@ -8014,7 +8076,7 @@
               Live 5-Case Switchboard
             </button>
             <button class="qa-jump-btn" data-goto="42">
-              FFT &amp; Verification
+              Theory &amp; Verification
             </button>
             <button
               class="qa-jump-btn"

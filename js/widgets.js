@@ -3365,8 +3365,7 @@
       '      <div class="sb-meter-grid">' +
       '        <div class="sb-mcell"><span class="sb-mlbl">Active <i>P</i><sub>grid</sub></span><strong class="sb-mval" id="lcd-p">6,252.2 W</strong></div>' +
       '        <div class="sb-mcell"><span class="sb-mlbl">Reactive <i>Q</i><sub>grid</sub></span><strong class="sb-mval" id="lcd-q">−4.3 VAR</strong></div>' +
-      '        <div class="sb-mcell"><span class="sb-mlbl">Firing Angle <i>α</i></span><strong class="sb-mval" id="lcd-alpha">130.09°</strong></div>' +
-      '        <div class="sb-mcell"><span class="sb-mlbl">Grid Line THD</span><strong class="sb-mval" id="lcd-thd">16.28%</strong></div>' +
+      '        <div class="sb-mcell sb-mcell-wide"><span class="sb-mlbl">Firing Angle <i>α</i></span><strong class="sb-mval" id="lcd-alpha">130.09°</strong></div>' +
       "      </div>" +
       '      <div class="sb-qbal-card">' +
       '        <div class="sb-qbal-head"><span>Q-BALANCE (kVAR)</span><span id="sb-qbal-net">Net: −4.3 VAR</span></div>' +
@@ -3421,7 +3420,6 @@
     const lcdPFDir = root.querySelector("#lcd-pf-dir");
     const lcdIL = root.querySelector("#lcd-il");
     const lcdAlpha = root.querySelector("#lcd-alpha");
-    const lcdThd = root.querySelector("#lcd-thd");
     const lcdSig = root.querySelector("#lcd-sig");
     const regimeEl = root.querySelector("#sb-regime");
     const qbarLoad = root.querySelector("#qbar-load");
@@ -3615,7 +3613,6 @@
       lcdQ.textContent = qFmt;
       lcdQ.style.color = Math.abs(tel.Q) < 60 ? "var(--ok)" : statusVar;
       lcdAlpha.textContent = tel.alpha.toFixed(2) + "°";
-      lcdThd.textContent = tel.thd.toFixed(2) + "%";
 
       // Live Q-Balance Bars (max scale 16.74 kVAR)
       if (qlblLoad) qlblLoad.textContent = state.motor ? "RL+Mot" : "RL Only";

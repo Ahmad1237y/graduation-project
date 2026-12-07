@@ -3712,6 +3712,172 @@ code, .mono {
   color: var(--rk-clr, var(--ok));
 }
 
+/* Full-Height Dynamic Right Column on Page 41 (Spacious & Large Typography) */
+.res-info-host {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.res-info-pane {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  height: 100%;
+  animation: fade-in-up 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.res-info-pane.active {
+  display: flex;
+}
+.res-table-card {
+  flex: 1;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid var(--line-bright);
+  border-top: 3px solid var(--pane-accent, var(--p));
+  border-radius: 15px;
+  padding: 15px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+}
+[data-mode="light"] .res-table-card,
+[data-mode="light"] .res-ch-card {
+  background: rgba(255, 255, 255, 0.95);
+}
+.res-table-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.res-table-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--tx);
+}
+.res-table-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--chip-c, var(--p));
+  background: color-mix(in srgb, var(--chip-c, var(--p)) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--chip-c, var(--p)) 28%, transparent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.res-mini-tbl {
+  width: 100%;
+  flex: 1;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.res-mini-tbl th {
+  text-align: left;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mut);
+  padding: 5px 8px 9px;
+  border-bottom: 1px solid var(--line);
+}
+.res-mini-tbl td {
+  padding: 15px 8px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--line) 80%, transparent);
+  color: var(--tx);
+  font-weight: 600;
+  vertical-align: middle;
+}
+.res-mini-tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+.res-mini-tbl td.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.res-mini-tbl td.bad { color: var(--err); }
+.res-mini-tbl td.ok  { color: var(--ok); }
+[data-mode="light"] .res-mini-tbl td.bad { color: #BE123C; }
+[data-mode="light"] .res-mini-tbl td.ok  { color: #047857; }
+.res-mini-tbl td small {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+/* Spacious Full-Height Channel & Plot Cards on Tabs 2 & 3 */
+.res-ch-card {
+  flex: 1;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid color-mix(in srgb, var(--ch-c, var(--p)) 26%, var(--line));
+  border-left: 4px solid var(--ch-c, var(--p));
+  border-radius: 15px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+.res-ch-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.res-ch-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--ch-c, var(--p));
+  background: color-mix(in srgb, var(--ch-c, var(--p)) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ch-c, var(--p)) 30%, transparent);
+  padding: 2.5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.res-ch-top strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--tx);
+}
+.res-ch-val {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ch-c, var(--p));
+  background: var(--surf-2);
+  border: 1px solid var(--line);
+  padding: 3px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.res-ch-line {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.54;
+  color: var(--tx-body);
+}
+.res-ch-line strong {
+  color: var(--tx);
+  font-weight: 700;
+  font-size: inherit;
+}
+
 .verif-wrap {
   position: relative;
   --card-clr: var(--ok);
@@ -3724,6 +3890,30 @@ code, .mono {
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
+}
+.verif-wrap.verif-full {
+  width: 100%;
+  padding: 18px 24px;
+  gap: 12px;
+}
+.verif-wrap.verif-full .verif-table {
+  font-size: 0.96rem;
+}
+.verif-wrap.verif-full .verif-table thead th {
+  font-size: 0.76rem;
+  padding: 10px 14px;
+}
+.verif-wrap.verif-full .verif-table tbody td {
+  padding: 11px 14px;
+}
+.verif-table thead th.v-note-h,
+.verif-table td.v-note {
+  padding-left: 24px;
+}
+.verif-table td.v-note {
+  color: var(--tx-body);
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 .verif-head {
   display: flex;
@@ -4211,6 +4401,15 @@ code, .mono {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+.sb-mcell.sb-mcell-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 7px;
+  margin-top: 1px;
+  border-top: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
 }
 .sb-mlbl {
   font-family: 'Space Grotesk', sans-serif;
