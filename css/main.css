@@ -1445,11 +1445,13 @@ code, .mono {
 .presenters.sec-svc  { --card-clr: var(--svc);  --sec-bg: rgba(250, 204, 21, 0.14);  --sec-glow: rgba(250, 204, 21, 0.30);  }
 .presenters.sec-stat { --card-clr: var(--stat); --sec-bg: rgba(192, 132, 252, 0.14); --sec-glow: rgba(192, 132, 252, 0.30); }
 .presenters.sec-sim  { --card-clr: var(--p);    --sec-bg: rgba(var(--p-rgb), 0.12);  --sec-glow: rgba(var(--p-rgb), 0.28);  }
+.presenters.sec-cad  { --card-clr: #2DD4BF;     --sec-bg: rgba(45, 212, 191, 0.14);  --sec-glow: rgba(45, 212, 191, 0.28);  }
 
 [data-mode="light"] .presenters.sec-cap  { --card-clr: #0284C7; --sec-bg: rgba(2, 132, 199, 0.10);  --sec-glow: rgba(2, 132, 199, 0.20);  }
 [data-mode="light"] .presenters.sec-sc   { --card-clr: #EA580C; --sec-bg: rgba(234, 88, 12, 0.10);  --sec-glow: rgba(234, 88, 12, 0.20);  }
 [data-mode="light"] .presenters.sec-svc  { --card-clr: #B45309; --sec-bg: rgba(217, 119, 6, 0.11);  --sec-glow: rgba(217, 119, 6, 0.22);  }
 [data-mode="light"] .presenters.sec-stat { --card-clr: #7C3AED; --sec-bg: rgba(124, 58, 237, 0.10); --sec-glow: rgba(124, 58, 237, 0.20); }
+[data-mode="light"] .presenters.sec-cad  { --card-clr: #0D9488; --sec-bg: rgba(13, 148, 136, 0.10); --sec-glow: rgba(13, 148, 136, 0.20); }
 
 .presenter-chip {
   position: relative;
@@ -1759,6 +1761,9 @@ code, .mono {
   left: 8%;
   right: 8%;
   background: linear-gradient(90deg, var(--stat), var(--svc), var(--p));
+}
+.evo-flow.evo-row-bottom::before {
+  background: linear-gradient(90deg, var(--stat), var(--svc), var(--p), #0D9488);
 }
 .evo-flow.evo-compact .evo-card {
   min-height: 184px;
@@ -6335,6 +6340,210 @@ code, .mono {
   border: 1px solid var(--line);
 }
 
+/* ==========================================================
+   SECTION 08 — INDUSTRIAL AUTOCAD DISTRIBUTION CASE STUDY
+   ========================================================== */
+.text-cad { color: #2DD4BF; }
+[data-mode="light"] .text-cad { color: #0D9488; }
+
+.cad-factors-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-top: 6px;
+}
+.cad-factor-card {
+  position: relative;
+  grid-column: span 2;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid color-mix(in srgb, var(--cad-clr, #0D9488) 22%, var(--line));
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+.cad-factor-card.cad-wide {
+  grid-column: span 3;
+}
+[data-mode="light"] .cad-factor-card {
+  background: rgba(255, 255, 255, 0.95);
+}
+.cad-factor-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--cad-clr, #0D9488) 52%, var(--line));
+  box-shadow: 0 16px 32px -10px color-mix(in srgb, var(--cad-clr, #0D9488) 22%, transparent);
+}
+.cad-factor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cad-factor-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cad-clr, #0D9488);
+  background: color-mix(in srgb, var(--cad-clr, #0D9488) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cad-clr, #0D9488) 28%, transparent);
+  flex-shrink: 0;
+}
+.cad-factor-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.cad-factor-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--cad-clr, #0D9488);
+  background: color-mix(in srgb, var(--cad-clr, #0D9488) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cad-clr, #0D9488) 30%, transparent);
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cad-factor-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--tx);
+  line-height: 1.2;
+  margin: 2px 0 0;
+}
+.cad-factor-desc {
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--tx-body);
+  margin: 0;
+}
+.cad-factor-desc strong {
+  color: var(--tx);
+  font-weight: 700;
+  font-size: inherit;
+}
+
+/* Full-Viewport AutoCAD Image-Only Stage */
+.cad-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.cad-head-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.cad-stage-frame {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  padding: 12px;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, #0D9488 12%, var(--glass)),
+    color-mix(in srgb, var(--p) 7%, var(--glass))
+  );
+  border: 1.5px solid color-mix(in srgb, #0D9488 38%, var(--line));
+  box-shadow:
+    0 20px 46px -14px rgba(13, 148, 136, 0.22),
+    0 8px 20px -8px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  transition: box-shadow 0.28s ease, border-color 0.28s ease;
+}
+[data-mode="dark"] .cad-stage-frame {
+  box-shadow:
+    0 22px 50px -14px rgba(13, 148, 136, 0.30),
+    0 10px 24px -8px rgba(0, 0, 0, 0.55);
+}
+.cad-stage-frame:hover {
+  border-color: color-mix(in srgb, #0D9488 68%, var(--line));
+  box-shadow:
+    0 24px 54px -12px rgba(13, 148, 136, 0.28),
+    0 10px 26px -8px rgba(15, 23, 42, 0.12);
+}
+/* Architectural Drafting L-Corner Brackets */
+.cad-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: #0D9488;
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+[data-mode="dark"] .cad-corner { border-color: #2DD4BF; }
+.cad-corner.tl { top: 5px; left: 5px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 14px; }
+.cad-corner.tr { top: 5px; right: 5px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 14px; }
+.cad-corner.bl { bottom: 5px; left: 5px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 14px; }
+.cad-corner.br { bottom: 5px; right: 5px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 14px; }
+.cad-stage-frame:hover .cad-corner.tl { transform: translate(-1.5px, -1.5px); }
+.cad-stage-frame:hover .cad-corner.tr { transform: translate(1.5px, -1.5px); }
+.cad-stage-frame:hover .cad-corner.bl { transform: translate(-1.5px, 1.5px); }
+.cad-stage-frame:hover .cad-corner.br { transform: translate(1.5px, 1.5px); }
+
+/* Crisp Inner Drafting Paper Sheet */
+.cad-sheet {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 14px;
+  border: 1px solid rgba(13, 148, 136, 0.24);
+  box-shadow:
+    inset 0 0 0 5px #FFFFFF,
+    inset 0 0 0 6px rgba(13, 148, 136, 0.13);
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.cad-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #0D9488, #0284C7, #4F46E5);
+  pointer-events: none;
+}
+.cad-stage-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: calc(100vh - 215px);
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+.cad-stage-frame img:hover {
+  transform: scale(1.008);
+}
+
 .nowrap {
   white-space: nowrap;
   display: inline-block;
@@ -6349,4 +6558,6 @@ code, .mono {
   .fm-flow-ribbon { gap: 6px; }
   .rm-rail { grid-template-columns: repeat(3, 1fr); }
   .studio-grid { grid-template-columns: 1.2fr 1fr; }
+  .cad-factors-grid { gap: 12px; }
+  .cad-factor-card { padding: 16px 18px; }
 }

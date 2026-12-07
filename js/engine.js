@@ -329,6 +329,15 @@
       title: "7-Area MATLAB/Simulink Model, 3D Twin & Verification",
       color: "var(--p)",
       from: 29,
+      to: 42,
+    },
+    {
+      id: "sec8",
+      code: "08",
+      short: "08 · AutoCAD SLD",
+      title: "Industrial AutoCAD Distribution Design & Single-Line Diagrams",
+      color: "#0D9488",
+      from: 43,
       to: 999,
     },
   ];
@@ -422,6 +431,10 @@
       return { label: "FFT · Verified", kind: "live" };
     if (slideEl.querySelector("#sim-studio, .area-hotspot"))
       return { label: "Model Map", kind: "sim" };
+    if (slideEl.querySelector(".cad-factors-grid"))
+      return { label: "5 Factors", kind: "accent" };
+    if (slideEl.querySelector(".cad-stage-frame"))
+      return { label: "AutoCAD SLD", kind: "sim" };
     if (
       slideEl.querySelector(
         "[id^='widget-'], [data-toggle-comp], [data-cap-step]",
@@ -873,7 +886,7 @@
         lightbox.classList.add("open");
       };
       document
-        .querySelectorAll(".sim-frame img, .sim-area-frame img")
+        .querySelectorAll(".sim-frame img, .sim-area-frame img, .cad-stage-frame img")
         .forEach((img) => {
           img.addEventListener("click", () => openLB(img.src));
         });
@@ -884,6 +897,7 @@
         });
       });
       document.querySelectorAll(".sim-cap-zoom").forEach((btn) => {
+        if (btn.hasAttribute("data-lightbox-src")) return;
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           const frame = btn.closest(".sim-area-frame, .sim-frame");
